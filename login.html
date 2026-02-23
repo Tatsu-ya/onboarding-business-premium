@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Login | FLC Bank</title>
+</head>
+
+<body class="body-login">
+    <div class="container-login">
+        <div class="logo-login">
+            <img src="/img/logo1.png" alt="FLC Bank">
+        </div>
+
+        <div class="card-login">
+            <h2>Acesse sua conta</h2>
+            <form>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="senha">Senha</label>
+                    <div class="senha-wrapper">
+                        <input type="password" id="senha" placeholder="••••••••" required>
+                        <span id="toggleSenha" class="toggle-icon">
+                            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-principal btn-login">ENTRAR</button>
+            </form>
+
+            <div class="links-auxiliares">
+                <a href="#" class="link-ouro">Esqueci minha senha</a>
+                <div class="divisor"></div>
+                <p>Novo por aqui? <a href="index.html#beneficios" class="link-ouro">Abrir nova conta</a></p>
+            </div>
+        </div>
+
+        <a href="index.html" class="voltar-site">← Voltar ao início</a>
+    </div>
+
+</body>
+
+</html>

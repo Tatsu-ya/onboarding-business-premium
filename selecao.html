@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criação de conta</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="body-selecao">
+
+    <div class="mesh-bg">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+    </div>
+
+    <main class="wrapper-onboarding">
+        <div class="container-header">
+            <div class="progresso-pill">
+                <span class="step active">1</span>
+                <span class="step">2</span>
+                <span class="step">3</span>
+                <span class="step">4</span>
+                <span class="step">5</span>
+                <span class="step">6</span>
+            </div>
+            <div class="header-texto">
+                <h1>Identificação da <span class="ouro">Empresa</span></h1>
+                <p>Passo 1: Detalhes regulatórios e tributários</p>
+            </div>
+        </div>
+
+        <div class="glass-form-container">
+            <form id="multiStepForm">
+
+                <div class="etapa-content active" id="etapa1">
+                    <div class="group-title">Informações Gerais</div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="razaoSocial" required placeholder=" ">
+                            <label>Razão Social</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="nomeFantasia" required placeholder=" ">
+                            <label>Nome Fantasia</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="cnpj" required placeholder=" ">
+                            <label>CNPJ</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="date" id="dataAbertura" required>
+                            <label class="floating-label">Data de Abertura</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="naturezaJuridica" required placeholder=" ">
+                            <label>Natureza Jurídica</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <select id="porteEmpresa" required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="mei">MEI</option>
+                                <option value="me">ME</option>
+                                <option value="epp">EPP</option>
+                                <option value="ltda">LTDA</option>
+                                <option value="sa">S/A</option>
+                            </select>
+                            <label>Porte da Empresa</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="inscEstadual" placeholder=" ">
+                            <label>Inscrição Estadual</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="inscMunicipal" placeholder=" ">
+                            <label>Inscrição Municipal</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box full">
+                            <input type="text" id="cnaePrincipal" required placeholder=" ">
+                            <label>CNAE Principal</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button type="button" class="btn-next" onclick="proximaEtapa(2)">
+                            <span>Continuar para Endereço</span>
+                            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="etapa-content" id="etapa2">
+                    <div class="group-title">Localização da Sede</div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="cep" required placeholder=" " maxlength="9">
+                            <label>CEP</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="rua" required placeholder=" ">
+                            <label>Rua/Logradouro</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="numero" required placeholder=" ">
+                            <label>Número</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="complemento" placeholder=" ">
+                            <label>Complemento</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="bairro" required placeholder=" ">
+                            <label>Bairro</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="cidade" required placeholder=" ">
+                            <label>Cidade</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="estado" required placeholder=" " maxlength="2">
+                            <label>Estado (UF)</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button type="button" class="btn-back" onclick="voltarEtapa(1)">Voltar</button>
+                        <button type="button" class="btn-next" onclick="proximaEtapa(3)">
+                            <span>Ir para Etapa 3</span>
+                            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="etapa-content" id="etapa3">
+                    <div class="group-title">Canais de Comunicação</div>
+
+                    <div class="row">
+                        <div class="input-box full">
+                            <input type="email" id="emailCorporativo" required placeholder=" ">
+                            <label>E-mail Empresarial</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="tel" id="telPrincipal" required placeholder=" ">
+                            <label>Telefone Principal</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="tel" id="telAlternativo" placeholder=" ">
+                            <label>Telefone Alternativo (Opcional)</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-box full">
+                            <input type="url" id="siteEmpresa" placeholder=" ">
+                            <label>Site da Empresa (Ex: https://www.suaempresa.com)</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button type="button" class="btn-back" onclick="voltarEtapa(2)">
+                            <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                                style="margin-right: 8px;">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Voltar
+                        </button>
+                        <button type="button" class="btn-next" onclick="proximaEtapa(4)">
+                            <span>Ir para Etapa 4</span>
+                            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="etapa-content" id="etapa4">
+                    <div class="group-title">Sócio ou Representante Legal</div>
+
+                    <div class="row">
+                        <div class="input-box full">
+                            <input type="text" id="nomeRepresentante" required placeholder=" ">
+                            <label>Nome Completo (Conforme Documento)</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="cpfRepresentante" required placeholder=" ">
+                            <label>CPF</label>
+                            <div class="focus-line"></div>
+                            <span id="cpf-erro" class="msg-erro">CPF inválido</span>
+                        </div>
+                        <div class="input-box">
+                            <input type="date" id="dataNascRepresentante" required>
+                            <label class="floating-label">Data de Nascimento</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="text" id="cargoRepresentante" required placeholder=" ">
+                            <label>Cargo (Ex: Sócio Administrador)</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" id="docIdentidade" required placeholder=" ">
+                            <label>Documento (RG ou CNH)</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-box">
+                            <input type="email" id="emailPessoal" required placeholder=" ">
+                            <label>E-mail Pessoal</label>
+                            <div class="focus-line"></div>
+                        </div>
+                        <div class="input-box">
+                            <input type="tel" id="telPessoal" required placeholder=" ">
+                            <label>Telefone Celular</label>
+                            <div class="focus-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button type="button" class="btn-back" onclick="voltarEtapa(3)">
+                            <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                                style="margin-right: 8px;">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Voltar
+                        </button>
+                        <button type="button" class="btn-next" onclick="proximaEtapa(5)">
+                            <span>Ir para Etapa 5</span>
+                            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="etapa-content" id="etapa5">
+                    <div class="group-title">Quadro Societário e Administradores</div>
+                    <p class="instrucao-p">Liste os sócios com participação superior a 10% ou administradores oficiais.
+                    </p>
+
+                    <div id="lista-socios">
+                        <div class="socio-item">
+                            <div class="row">
+                                <div class="input-box full">
+                                    <input type="text" id="nomeSocio1" required placeholder=" ">
+                                    <label>Nome Completo / Razão Social</label>
+                                    <div class="focus-line"></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="input-box">
+                                    <input type="text" id="documentoSocio1" required placeholder=" ">
+                                    <label>CPF ou CNPJ do Sócio</label>
+                                    <div class="focus-line"></div>
+                                </div>
+                                <div class="input-box">
+                                    <input type="number" id="participacaoSocio1" required placeholder=" " min="1"
+                                        max="100">
+                                    <label>Participação (%)</label>
+                                    <div class="focus-line"></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="input-box full">
+                                    <select id="cargoSocio1" required>
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="adm">Sócio Administrador</option>
+                                        <option value="cotista">Sócio Cotista</option>
+                                        <option value="diretor">Diretor / Executivo</option>
+                                        <option value="outros">Outros</option>
+                                    </select>
+                                    <label>Cargo / Função</label>
+                                    <div class="focus-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-add-socio">
+                        <span>+ Adicionar outro sócio</span>
+                    </button>
+
+                    <div class="footer-actions">
+                        <button type="button" class="btn-back" onclick="voltarEtapa(4)">
+                            <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                                style="margin-right: 8px;">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Voltar
+                        </button>
+                        <button type="button" class="btn-next" onclick="proximaEtapa(6)">
+                            <span>Ir para Etapa Final</span>
+                            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="etapa-content" id="etapa6">
+    <div class="group-title">Segurança da Conta</div>
+    <p class="instrucao-p">Defina seus dados de acesso exclusivos para a plataforma Business.</p>
+    
+    <div class="row">
+        <div class="input-box full">
+            <input type="text" id="loginUsuario" required placeholder=" ">
+            <label>Crie um nome de usuário ou use seu E-mail</label>
+            <div class="focus-line"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="input-box">
+            <input type="password" id="senha" required placeholder=" ">
+            <label>Senha de Acesso</label>
+            <div class="focus-line"></div>
+        </div>
+        <div class="input-box">
+            <input type="password" id="confirmaSenha" required placeholder=" ">
+            <label>Confirmar Senha</label>
+            <div class="focus-line"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="input-box full">
+            <div class="mfa-container">
+                <div class="mfa-info">
+                    <span class="mfa-titulo">Autenticação em dois fatores (2FA)</span>
+                    <p class="mfa-desc">Recomendado para proteger suas transações e dados sensíveis.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="mfaToggle" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <button type="button" class="btn-back" onclick="voltarEtapa(5)">
+            <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Voltar
+        </button>
+        <button type="submit" class="btn-finalizar">
+            <span>FINALIZAR E ABRIR CONTA</span>
+            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </button>
+    </div>
+</div>
+
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
