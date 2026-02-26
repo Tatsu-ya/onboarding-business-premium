@@ -1,0 +1,331 @@
+:root {
+    --preto: #050505;
+    --preto-card: #111111;
+    --ouro: #cdb34d;
+    --branco: #ffffff;
+    --cinza: #a0a0a0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: var(--preto);
+    color: var(--branco);
+    font-family: 'Inter', sans-serif;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+.sobre-container {
+    display: flex;
+    height: 100vh; /* Cada seção ocupa exatamente uma tela */
+    width: 100vw;
+}
+
+.sobre-container.invertido {
+    flex-direction: row-reverse;
+}
+
+.sobre-container.invertido .coluna-texto {
+    padding-left: 8%;
+    padding-right: 5%;
+    text-align: left;
+}
+
+/* COLUNA ESQUERDA */
+.coluna-texto {
+    flex: 1.2;
+    padding: 30px 8%; /* Reduzi o padding de 60px para 30px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.header-logo-central {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.header-logo {
+    margin-bottom: 50px;
+}
+
+.logo-sobre {
+    height: 45px;
+    width: auto;
+}
+
+.conteudo-escrito {
+    max-width: 650px; /* Limita a largura para a leitura não ficar cansativa */
+}
+
+.conteudo-escrito-esquerda {
+    text-align: left; /* Garante o alinhamento à esquerda */
+    max-width: 600px;
+    margin: 0 auto 0 0; /* Joga o bloco para a esquerda */
+}
+
+.pre-titulo {
+    color: var(--ouro);
+    letter-spacing: 4px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.titulo-principal {
+    font-size: 2.2rem;
+    line-height: 1.0;
+    margin-bottom: 15px;
+}
+
+.ouro {
+    color: var(--ouro);   
+}
+
+.descricao {
+    color: var(--cinza);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* GRID DE EMOTES */
+.grid-emotes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.grid-emotes-central {
+    display: flex;
+    justify-content: center; /* Centraliza o grupo de emotes */
+    gap: 30px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(205, 179, 77, 0.2);
+    width: 100%;
+}
+
+.emote-item {
+    text-align: center; /* Centraliza o texto individual de cada emote */
+}
+
+.emote-icon {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.emote-item p {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--ouro);
+    text-transform: uppercase;
+}
+
+.acoes-central {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espaço entre os botões */
+    margin-top: 30px;
+}
+
+.btn-voltar, .btn-proximo {
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-voltar {
+    color: var(--cinza);
+    border: 1px solid transparent;
+}
+
+.btn-voltar:hover {
+    color: var(--branco);
+}
+
+.btn-proximo {
+    color: var(--preto);
+    background-color: var(--ouro);
+    border: 1px solid var(--ouro);
+}
+
+.btn-proximo:hover {
+    background-color: transparent;
+    color: var(--ouro);
+}
+
+/* COLUNA DIREITA */
+.coluna-imagem {
+    flex: 0.8;
+    background-color: #000; /* Fundo de segurança caso a imagem demore a carregar */
+    position: relative;
+    overflow: hidden;
+}
+
+.img-destaque-sobre {
+    width: 100%;
+    height: 100vh; /* Faz a imagem ter a altura total da tela */
+    object-fit: cover; /* Corta a imagem sem esticar, mantendo a proporção */
+    object-position: center; /* Mantém o sol/reflexo centralizado */
+    display: block;
+    filter: brightness(0.8); /* Deixa a imagem um pouco mais escura para não brilhar mais que o logo */
+    transition: transform 0.5s ease;
+}
+
+.coluna-imagem:hover .img-destaque-sobre {
+    transform: scale(1.05); /* Leve zoom ao interagir */
+}
+
+/* Quando você tiver a imagem, coloque-a como background-image aqui ou use a tag img */
+.placeholder-imagem {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #050505, #151515);
+    border-left: 1px solid rgba(205, 179, 77, 0.2);
+    color: #333;
+}
+
+/* Container que trava a tela para não ter scroll de mouse */
+.viewport-sobre {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #050505;
+}
+
+.sessao-interativa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* Isso impede que uma sessão invisível bloqueie os botões da visível */
+    
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+
+/* Estado Ativo: Visível e na posição original */
+.sessao-interativa.ativa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+/* Estado Escondido: Invisível e deslocado para baixo */
+.sessao-interativa.escondida {
+    opacity: 0;
+    transform: translateY(50px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Quando uma sessão sai por cima */
+.sessao-interativa.saindo {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-30px);
+    pointer-events: none;
+}
+
+/* Estilo do botão que agora é um <button> */
+.btn-proximo, .btn-voltar {
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700; /* Deixando o texto mais forte */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    cursor: pointer;
+    font-family: inherit; /* Garante que use a mesma fonte do site */
+    border: none; /* Remove a borda padrão de botões */
+}
+/* Reutilize os estilos de .btn-proximo e .btn-voltar que já criamos */
+
+.btn-anterior {
+    background-color: transparent;
+    color: #888;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 28px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: inherit;
+    margin-right: 15px;
+}
+
+.btn-anterior:hover {
+    color: #FFF;
+    border-color: #FFF;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.mini-grid-solucoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.solucao-tag {
+    background: rgba(205, 179, 77, 0.1);
+    border: 1px solid var(--ouro);
+    color: var(--ouro);
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Garante que o título "TORNA ÚNICOS" tenha impacto */
+.titulo-principal .ouro {
+    display: block; /* Faz o "TORNA ÚNICOS" ficar na linha de baixo sozinho */
+}
+
+.destaque-ouro {
+    color: #CDB34D; /* A cor ouro oficial que estamos usando */
+    font-weight: 600; /* Deixa a palavra um pouco mais grossa para destacar */
+}
+
+
+/* Responsividade para Celular */
+
+@media (max-width: 900px) {
+    .sobre-container, .sobre-container.invertido {
+        flex-direction: column;
+        height: auto;
+    }
+    .coluna-imagem { height: 300px; width: 100%; }
+}

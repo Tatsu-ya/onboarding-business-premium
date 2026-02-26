@@ -12,20 +12,28 @@
 <body>
     <header id="cabecalho">
         <div class="logo" id="logo-topo" style="cursor: pointer;">
-            <img src="/img/logo1.png" alt="Logo FLC Bank">
+            <img src="/img/flcbanklogo.png" alt="Logo FLC Bank">
         </div>
 
-        <nav class="menu-principal">
+        <nav class="menu-principal" id="nav-menu">
             <ul>
-                <li><a href="">Produtos</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
                 <li><a href="#beneficios">Benefícios</a></li>
-                <li><a href="">Sobre nós</a></li>
+                <li><a href="sobre.html" target="_brank" rel="noopener noreferrer">Sobre nós</a></li>
+
+                <li class="somente-mobile"><a href="login.html">Fazer Login</a></li>
+                <li class="somente-mobile"><a href="selecao.html" class="btn-abrir-conta-mobile">Abrir conta grátis</a>
+                </li>
             </ul>
         </nav>
 
         <div class="acoes-usuario">
             <a href="login.html" class="link-login">Fazer login</a>
             <a href="selecao.html" class="btn-abrir-conta">Abrir conta grátis</a>
+
+            <button id="btn-mobile">
+                <span id="hamburger"></span>
+            </button>
         </div>
     </header>
 
@@ -81,52 +89,124 @@
 
                 <div class="mascara-carrossel">
                     <ul class="trilha-carrossel" id="trilhaPremium">
+
                         <li class="item-carrossel">
                             <div class="card-servico">
-                                <span class="icone-servico">💳</span>
-                                <h3>Cartão Black</h3>
-                                <p>Limite flexível e benefícios VIP em viagens.</p>
+                                <img src="/img/icone_abertura_.ico" alt="Conta PJ" class="icon-servico">
+                                <h3>Abertura de conta PJ</h3>
+                                <p>Abra a conta PJ da sua empresa e faça seu negócio prosperar.</p>
                             </div>
                         </li>
+
                         <li class="item-carrossel">
                             <div class="card-servico">
-                                <span class="icone-servico">📈</span>
-                                <h3>Investimentos</h3>
-                                <p>Sua carteira rendendo acima da média.</p>
+                                <img src="/img/icone_folha_.ico" alt="Conta PJ" class="icon-servico">
+                                <h3>Folha de pagamento</h3>
+                                <p>Garanta o pagamento dos seus colaboradores com agilidade e precisão.</p>
                             </div>
                         </li>
+
                         <li class="item-carrossel">
                             <div class="card-servico">
-                                <span class="icone-servico">💰</span>
-                                <h3>Crédito Ágil</h3>
-                                <p>Taxas reduzidas para realizar seus sonhos.</p>
+                                <img src="/img/icone_credito_.ico" alt="Conta PJ" class="icon-servico">
+                                <h3>Crédito para negativados</h3>
+                                <p>Obtenha crédito mesmo estando negativado e conquiste novas oportunidades.</p>
                             </div>
                         </li>
+
                         <li class="item-carrossel">
                             <div class="card-servico">
-                                <span class="icone-servico">📱</span>
-                                <h3>Pix 24h</h3>
-                                <p>Agilidade total na palma da sua mão.</p>
+                                <img src="/img/icone_cartao_.ico" alt="Conta PJ" class="icon-servico">
+                                <h3>Cartão de crédito</h3>
+                                <p>Limite flexível e benefícios exclusivos para o seu dia a dia.</p>
                             </div>
                         </li>
+
                         <li class="item-carrossel">
                             <div class="card-servico">
-                                <span class="icone-servico">🛡️</span>
-                                <h3>Seguros</h3>
-                                <p>Proteção completa para você e sua família.</p>
+                                <img src="/img/icone_consorcio_.ico" alt="Conta PJ" class="icon-servico">
+                                <h3>Consórcio</h3>
+                                <p>Planeje e adquira seu carro novo, imóvel ou viagem dos sonhos de forma planejada.</p>
                             </div>
                         </li>
+
                         <li class="item-carrossel">
                             <div class="card-servico">
-                                <span class="icone-servico">🏢</span>
-                                <h3>Empresas PJ</h3>
-                                <p>Soluções financeiras para seu negócio crescer.</p>
+                                <img src="/img/icone_empresa_.ico" alt="Conta PJ" class="icon-servico">
+                                <h3>Estruturação de empresa</h3>
+                                <p>Formalize e organize sua empresa para crescer com solidez e sucesso.</p>
                             </div>
                         </li>
+
                     </ul>
                 </div>
 
                 <button class="seta-carrossel proximo" id="btnProximo">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="beneficios" class="secao-beneficios-3d">
+            <div class="container-titulo">
+                <h2 class="titulo-premium">Vantagens <span class="ouro">Exclusivas</span></h2>
+            </div>
+
+            <div class="viewport-3d">
+                <div class="fluxo-3d">
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">💳</div>
+                            <h3>Cartão de Débito</h3>
+                            <p>Liberdade total com anuidade zero e aceitação internacional.</p>
+                        </div>
+                    </div>
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">⚡</div>
+                            <h3>Pix Ilimitado 24/7</h3>
+                            <p>Movimente seu capital instantaneamente, a qualquer hora, sem taxas ocultas.</p>
+                        </div>
+                    </div>
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">📱</div>
+                            <h3>Abertura Online</h3>
+                            <p>Conta digital completa em minutos. Processo 100% desburocratizado.</p>
+                        </div>
+                    </div>
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">📊</div>
+                            <h3>Tesouraria Integrada</h3>
+                            <p>Gestão de fluxo de caixa e contas de tesouraria em uma única plataforma.</p>
+                        </div>
+                    </div>
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">🔒</div>
+                            <h3>Cartões Virtuais</h3>
+                            <p>Gere cartões temporários para compras online com segurança máxima.</p>
+                        </div>
+                    </div>
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">🛡️</div>
+                            <h3>Segurança Avançada</h3>
+                            <p>Monitoramento em tempo real e protocolos de criptografia de última geração.</p>
+                        </div>
+                    </div>
+                    <div class="item-3d">
+                        <div class="card-beneficio">
+                            <div class="icon-ref">📈</div>
+                            <h3>Produtos de Crédito</h3>
+                            <p>Linhas de crédito personalizadas para alavancar seus projetos e sonhos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controles-3d">
+                    <button class="seta-3d prev">←</button>
+                    <button class="seta-3d next">→</button>
+                </div>
             </div>
         </section>
 

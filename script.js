@@ -377,3 +377,140 @@ function proximaEtapa(n) {
 function voltarEtapa(n) {
     proximaEtapa(n);
 }
+
+
+const btnMobile = document.getElementById('btn-mobile');
+
+function toggleMenu(event) {
+    if (event.type === 'touchstart') event.preventDefault();
+    const nav = document.getElementById('nav-menu');
+    nav.classList.toggle('active');
+    
+    // Acessibilidade
+    const active = nav.classList.contains('active');
+    event.currentTarget.setAttribute('aria-expanded', active);
+    
+    // Trava o scroll da página ao abrir o menu
+    document.body.style.overflow = active ? 'hidden' : 'auto';
+}
+
+btnMobile.addEventListener('click', toggleMenu);
+btnMobile.addEventListener('touchstart', toggleMenu);
+
+
+
+function mudarSessao(idProxima) {
+    const sessaoAtual = document.querySelector('.sessao-interativa.ativa');
+    const proximaSessao = document.getElementById(idProxima);
+
+    if (sessaoAtual && proximaSessao) {
+        // Sai a atual
+        sessaoAtual.classList.remove('ativa');
+        sessaoAtual.classList.add('saindo');
+
+        // Entra a próxima
+        proximaSessao.classList.add('ativa');
+
+        // Limpa o rastro da antiga após a animação
+        setTimeout(() => {
+            sessaoAtual.classList.remove('saindo');
+        }, 800);
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const itens = document.querySelectorAll('.item-3d');
+    const btnNext = document.querySelector('.next');
+    const btnPrev = document.querySelector('.prev');
+    let currentIndex = 0; 
+    const total = itens.length;
+
+    function updateLayout() {
+        itens.forEach((item, index) => {
+            // Remove todas as classes de posicionamento
+            item.classList.remove('foco', 'afastado-esq', 'afastado-dir', 'escondido');
+            
+            // Lógica Matemática para Carrossel Infinito
+            // Calculamos a distância entre o item e o foco de forma circular
+            let diff = index - currentIndex;
+
+            // Ajuste para o comportamento circular (o "pulo" do último pro primeiro)
+            if (diff > Math.floor(total / 2)) diff -= total;
+            if (diff < -Math.floor(total / 2)) diff += total;
+
+            if (diff === 0) {
+                item.classList.add('foco');
+            } else if (diff === -1) {
+                item.classList.add('afastado-esq');
+            } else if (diff === 1) {
+                item.classList.add('afastado-dir');
+            } else {
+                item.classList.add('escondido');
+            }
+        });
+    }
+
+    btnNext.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % total;
+        updateLayout();
+    });
+
+    btnPrev.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + total) % total;
+        updateLayout();
+    });
+
+    // Clique direto no card lateral
+    itens.forEach((item, index) => {
+        item.addEventListener('click', () => {
+            currentIndex = index;
+            updateLayout();
+        });
+    });
+
+    updateLayout();
+});
+
+
+
+const animarElementos = () => {
+    const observerOptions = {
+        threshold: 0.1, // Dispara quando 10% aparece
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                // Se for um container de cards, anima em cascata
+                if (entry.target.classList.contains('grid-produtos')) {
+                    const cards = entry.target.querySelectorAll('.card-produto');
+                    cards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('reveal-visible');
+                        }, index * 150);
+                    });
+                } else {
+                    entry.target.classList.add('reveal-visible');
+                }
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Seleciona os alvos
+    const targets = document.querySelectorAll('.hero-produtos, .card-produto, .col-footer, .rodape-completo');
+    
+    targets.forEach(target => {
+        target.classList.add('reveal-init'); // Aplica o estado inicial via JS
+        observer.observe(target);
+    });
+};
+
+// Executa apenas quando o DOM estiver totalmente pronto
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', animarElementos);
+} else {
+    animarElementos();
+}

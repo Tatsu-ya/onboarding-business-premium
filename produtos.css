@@ -1,0 +1,450 @@
+@import url('style.css');
+
+:root {
+    --bg-dark: #0d0f12;
+    --gold: #cdb34d;
+    --gold-light: #f1d97a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(205, 179, 77, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    color: #fff;
+}
+
+/* CABEÇALHO */
+.header-produtos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(13, 15, 18, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.logo {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo:hover {
+    transform: scale(1.1); /* Aumenta levemente */
+    filter: drop-shadow(0 0 8px rgba(205, 179, 77, 0.5)); /* Brilho dourado ao redor */
+}
+
+.logo img {
+    display: block;
+    max-width: 100%;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    transition: none;
+}
+.logo:hover::after {
+    left: 140%;
+    transition: all 0.6s ease-in-out;
+}
+
+.logo-flc:hover {
+    transform: scale(1.05) rotate(-2deg); /* Animação pedida */
+    text-shadow: 0 0 10px rgba(205, 179, 77, 0.5);
+}
+
+.nav-contato a {
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-wpp {
+     color: #fff; border: 1px solid #25D366; 
+    }
+.btn-wpp:hover {
+     background: #25D366; color: #000;
+     }
+
+.btn-consultor {
+     background: var(--gold); color: #000; font-weight: bold; 
+    }
+.btn-consultor:hover {
+     background: var(--gold-light); box-shadow: 0 0 15px rgba(205, 179, 77, 0.4); 
+    }
+
+/* HERO SECTION */
+.hero-produtos {
+    text-align: center;
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero-produtos h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Tamanho dinâmico: min 2.5rem, ideal 5vw, max 4rem */
+    font-weight: 800; /* Extra bold para autoridade */
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 25px;
+    letter-spacing: -1px; /* Títulos grandes ficam melhores com letras levemente juntas */
+    
+    /* Degradê sutil para o dourado (opcional, mas fica sênior) */
+    background: linear-gradient(135deg, #ded08a 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-produtos p {
+    font-size: 1.25rem; /* Aumentado para leitura confortável */
+    line-height: 1.7; /* Mais espaço entre linhas para não cansar o olho */
+    color: #a0a0a0;
+    max-width: 750px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+}
+
+.tags-hero {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tags-hero span {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+}
+
+/* FILTROS */
+.filtros-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px 0;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    
+    
+}
+
+.btn-filtro {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 12px 30px;
+    border: 1px solid rgba(205, 179, 77, 0.3);
+    background: transparent;
+    color: #888;
+    margin: 0 5px;
+    border-radius: 50px;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.btn-filtro.ativo {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(205, 179, 77, 0.1);
+    box-shadow: 0 0 15px rgba(205, 179, 77, 0.2);
+}
+
+.tags-hero span {
+    background: rgba(205, 179, 77, 0.1);
+    border: 1px solid rgba(205, 179, 77, 0.3);
+    padding: 10px 20px; /* Aumentado o enchimento */
+    border-radius: 50px;
+    font-size: 0.95rem; /* Texto levemente maior */
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.seta-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    margin-top: 50px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.texto-seta {
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.icone-seta {
+    color: var(--gold);
+    animation: pulsarSeta 2s infinite; /* Animação de pulsação */
+}
+
+.seta-scroll:hover {
+    opacity: 0.7;
+}
+
+/* O segredo para alinhar perfeitamente com os filtros no topo */
+#ancora-produtos {
+    scroll-margin-top: 10px; /* Ajuste esse valor para a altura exata do seu header de duas linhas */
+}
+
+/* Animação suave de vai e vem */
+@keyframes pulsarSeta {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(20px); opacity: 1; }
+}
+
+
+
+/* GRID DE PRODUTOS */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 0 50px 100px 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card-produto {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(205, 179, 77, 0.15);
+    border-radius: 20px;
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden; /* Importante para o efeito de brilho */
+    transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.card-produto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: 0.5s;
+}
+
+.card-produto:hover::before {
+    left: 100%;
+}
+
+.card-produto:hover {
+    border-color: var(--gold);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, rgba(205, 179, 77, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+}
+
+.badge-tipo {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(205, 179, 77, 0.1);
+    color: var(--gold);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid var(--gold);
+}
+
+.card-produto h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    margin-top: 10px;
+}
+
+.card-produto p {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Empurra as tags pro fundo */
+}
+
+.tags-produto {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+.tags-produto span {
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: #ddd;
+}
+
+
+/* Estilo Base para todas as Tags dentro do Card */
+.tags-produto span {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid transparent; /* Reserva o espaço da borda */
+    transition: 0.3s;
+}
+
+/* Tag de WhatsApp: Cor Verde Suave */
+.tags-produto span.tag-wpp {
+    background: rgba(37, 211, 102, 0.1);
+    color: #25D366;
+    border-color: rgba(37, 211, 102, 0.3);
+}
+
+/* Tag de Simulador: Cor Dourada/Ouro */
+.tags-produto span.tag-simulador {
+    background: rgba(205, 179, 77, 0.1);
+    color: var(--gold);
+    border-color: rgba(205, 179, 77, 0.3);
+}
+
+/* Tag de Explicação/Formulário: Cor Neutra */
+.tags-produto span.tag-info {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ccc;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Efeito de destaque no hover do card */
+.card-produto:hover .tags-produto span.tag-wpp {
+    background: rgba(37, 211, 102, 0.2);
+    box-shadow: 0 0 8px rgba(37, 211, 102, 0.2);
+}
+
+
+.footer-premium {
+    background-color: #050608; /* Um tom mais escuro que o bg-dark para dar profundidade */
+    padding: 80px 0 30px;
+    border-top: 1px solid rgba(205, 179, 77, 0.2);
+    margin-top: 100px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding: 0 50px;
+}
+
+.footer-col h3 {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-col p {
+    color: #888;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.footer-col ul li a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.logo-footer {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.logo-footer span {
+    color: var(--gold);
+}
+
+/* Linha debaixo */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 30px 50px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.selos-seguranca span {
+    margin-left: 20px;
+    border: 1px solid #333;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

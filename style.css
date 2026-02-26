@@ -1,3 +1,14 @@
+:root {
+    --primary-gold: #cdb34d;
+    --primary-gold-low: rgba(205, 179, 77, 0.1);
+    --bg-dark: #0d0f12;
+    --text-light: #ffffff;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -27,6 +38,7 @@ header {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+
 header.rolagem {
     padding: 15px 8%;
     background-color: rgba(13, 15, 18, 0.95) !important;
@@ -35,13 +47,41 @@ header.rolagem {
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
+    display: inline-block;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden; /* Corta o brilho que sai das bordas */
+}
+
+.logo:hover {
+    transform: scale(1.08) translateY(-2px);
+    filter: drop-shadow(0 0 12px rgba(205, 179, 77, 0.4));
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -150%; /* Começa bem fora da logo */
+    width: 50px;
+    height: 200%;
+    background: linear-gradient(
+        to right, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    transform: rotate(30deg);
+    transition: none;
+}
+
+.logo:hover::after {
+    left: 150%;
+    transition: all 0.7s ease-in-out;
 }
 
 .logo img {
-    height: 50px;
+    height: 40px;
     width: auto;
 }
 
@@ -91,6 +131,8 @@ header.rolagem {
     color: #cdb34d;
 }
 
+
+
 .btn-abrir-conta {
     background-color: #cdb34d;
     color: #0d0f12;
@@ -105,6 +147,8 @@ header.rolagem {
     background-color: #dfc459;
     transform: translateY(-2px);
 }
+
+
 
 
 .hero {
@@ -286,14 +330,14 @@ header.rolagem {
 }
 
 
-    /* produtos */
+/* produtos */
 
 
 .secao-carrossel-final {
     padding: 100px 0;
     position: relative;
     background-color: #0d0f12;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
 .luz-fundo {
@@ -308,7 +352,8 @@ header.rolagem {
     width: 500px;
     height: 500px;
     background: #cdb34d;
-    top: -10%; left: -10%; 
+    top: -10%;
+    left: -10%;
 }
 
 .luz-azul {
@@ -316,21 +361,21 @@ header.rolagem {
     height: 600px;
     background: #2b3a6b;
     bottom: -10%;
-    right: -10%; 
+    right: -10%;
 }
 
 .container-titulo {
     text-align: center;
     margin-bottom: 50px;
     position: relative;
-    z-index: 2; 
+    z-index: 2;
 }
 
 .titulo-premium {
     color: #ffffff;
     font-size: 2.5rem;
     text-transform: uppercase;
-    letter-spacing: 2px; 
+    letter-spacing: 2px;
 }
 
 .titulo-premium .ouro {
@@ -338,13 +383,13 @@ header.rolagem {
     display: block;
     font-size: 3rem;
     font-weight: 800;
-    margin-top: 5px; 
+    margin-top: 5px;
 }
 
 .viewport-carrossel {
     position: relative;
     z-index: 2;
-    max-width: 1200px;
+    max-width: 1200px; /* Reduzido de 1200px para 950px */
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -355,7 +400,8 @@ header.rolagem {
     background: rgba(205, 179, 77, 0.1);
     border: 1px solid rgba(205, 179, 77, 0.5);
     color: #cdb34d;
-    width: 50px; height: 50px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     cursor: pointer;
     font-size: 1.2rem;
@@ -366,16 +412,16 @@ header.rolagem {
 
 .seta-carrossel:hover {
     background: #cdb34d;
-    color: #000; 
+    color: #000;
 }
 
 .anterior {
-    left: -60px; 
+    left: -60px;
 }
 
 .proximo {
-    right: -60px; 
-} 
+    right: -60px;
+}
 
 .mascara-carrossel {
     overflow: hidden;
@@ -394,11 +440,11 @@ header.rolagem {
 
 .item-carrossel {
     flex: 0 0 33.3333%;
-    padding: 0 15px;
+    padding: 0 10px;
     box-sizing: border-box;
     opacity: 0.4;
     transform: scale(0.85);
-    transition: all 0.3s ease-in-out; 
+    transition: all 0.3s ease-in-out;
 }
 
 .item-carrossel.foco {
@@ -411,12 +457,19 @@ header.rolagem {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(15px);
-    padding: 40px 20px;
-    border-radius: 25px;
+    
+    padding: 15px 20px; /* Reduzido de 40px 20px para algo mais enxuto */
+    
+    border-radius: 20px;
     text-align: center;
-    height: 100%;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    height:auto;
+    min-height: 0;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
     transition: 0.5s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .item-carrossel.foco .card-servico {
@@ -426,31 +479,211 @@ header.rolagem {
 }
 
 .icone-servico {
-    font-size: 3.5rem;
-    margin-bottom: 20px;
-    display: block; 
+    display: block;
+    margin: 0 auto 5px auto; /* Centraliza a imagem no card e mantém a margem inferior */
+    
+    /* Aqui está o controle de tamanho real da imagem: */
+    width: 30px;  /* Diminua este valor se quiser menor (ex: 60px) */
+    height: 30px; /* Mantenha igual à largura para não achatar */
+    object-fit: contain; /* Garante que a imagem se ajuste perfeitamente dentro desse quadrado */
 }
 
 .card-servico h3 {
     color: #fff;
-    font-size: 1.4rem;
-    margin-bottom: 10px;
+    font-size: 1.2rem; /* Diminuí um pouco a fonte */
+    margin-top: 5px;   /* Reduzi o espaço acima */
+    margin-bottom: 5px; /* Reduzi o espaço abaixo */
 }
 
 .card-servico p {
     color: #a0a0a0;
-    font-size: 0.95rem;
-    line-height: 1.5; 
+    font-size: 0.85rem; /* Diminuí a fonte do texto para o card encolher */
+    line-height: 1.3;   /* Deixei as linhas mais próximas */
+    margin: 0;
 }
+
+
 
 @media (max-width: 900px) {
-    .item-carrossel { flex: 0 0 100%; } /* No celular mostra 1 por vez */
-    .anterior { left: 10px; }
-    .proximo { right: 10px; }
+    .item-carrossel {
+        flex: 0 0 100%;
+    }
+
+    /* No celular mostra 1 por vez */
+    .anterior {
+        left: 10px;
+    }
+
+    .proximo {
+        right: 10px;
+    }
+}
+
+.viewport-3d {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 450px; /* Define o espaço vertical que o carrossel ocupa */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* REMOVEMOS o flex-direction column daqui */
+}
+.secao-beneficios-3d {
+    background-color: var(--bg-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly; /* Distribui Título, Carrossel e Botões com espaço igual entre eles */
+    align-items: center;
+    padding: 40px 0;
+    box-sizing: border-box;
+}
+
+.fluxo-3d {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    perspective: 1200px;
+}
+
+.item-3d {
+    position: absolute;
+    width: 320px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    z-index: 1;
+    /* Forçamos o ponto de origem no centro para o translate funcionar */
+    left: 50%;
+    margin-left: -160px; /* Metade da largura para centralizar perfeitamente */
+}
+
+.item-3d.foco {
+    transform: translateX(0) translateZ(200px) scale(1.1);
+    opacity: 1;
+    z-index: 100;
+}
+
+.item-3d.lateral-esq {
+    transform: translate3d(-110%, 0, 0) rotateY(25deg) scale(0.8);
+    z-index: 5;
+    opacity: 0.4;
+    filter: blur(2px);
+}
+
+.item-3d.lateral-dir {
+    transform: translate3d(110%, 0, 0) rotateY(-25deg) scale(0.8);
+    z-index: 5;
+    opacity: 0.4;
+    filter: blur(2px);
+}
+
+.item-3d.afastado-esq {
+    transform: translateX(-350px) translateZ(0) rotateY(35deg) scale(0.85);
+    opacity: 0.6;
+    z-index: 50;
+}
+
+.item-3d.afastado-dir {
+    transform: translateX(350px) translateZ(0) rotateY(-35deg) scale(0.85);
+    opacity: 0.6;
+    z-index: 50;
+}
+
+.item-3d.escondido {
+    transform: translateX(0) translateZ(-500px) scale(0.5);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card-beneficio {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(205, 179, 77, 0.3);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.card-beneficio::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(205, 179, 77, 0.1) 0%, transparent 100%);
+    pointer-events: none;
+}
+.icon-ref {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+/* Efeito 3D de Destaque */
+.item-3d.foco .card-beneficio {
+    border-color: #cdb34d;
+    transform: translateZ(100px); /* Traz o card para frente */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(205, 179, 77, 0.2);
+    background: rgba(205, 179, 77, 0.05);
 }
 
 
-    /* CTA */
+
+.controles-3d {
+    display: flex;
+    gap: 40px;
+    z-index: 200;
+    position: relative; /* Mudamos de absolute para relative! */
+    margin-top: 100px; /* Ajuste fino para distanciar dos cards */
+}
+
+.seta-3d {
+    background: none;
+    border: 1px solid #cdb34d;
+    color: #cdb34d;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.seta-3d:hover {
+    background: #cdb34d;
+    color: #000;
+}
+
+.selo-ouro {
+    position: absolute;
+    top: 15px;
+    right: -30px;
+    background: var(--gold-gradient);
+    color: #000;
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 5px 35px;
+    transform: rotate(45deg);
+    text-transform: uppercase;
+}
+
+.card-beneficio h3 {
+    color: #cdb34d;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.card-beneficio p {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.secao-beneficios-3d {
+    /* Ajuste o valor de 80px para a altura real do seu cabeçalho */
+    scroll-margin-top: 80px; 
+}
+
+/* CTA */
 
 
 .cta-final {
@@ -940,7 +1173,10 @@ header.rolagem {
 
 .mesh-bg {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     z-index: -1;
     overflow: hidden;
 }
@@ -956,14 +1192,16 @@ header.rolagem {
     width: 500px;
     height: 500px;
     background: var(--gold);
-    top: -200px; left: -100px; 
+    top: -200px;
+    left: -100px;
 }
 
 .c2 {
     width: 400px;
     height: 400px;
     background: #4d67cd;
-    bottom: -100px; right: -50px; 
+    bottom: -100px;
+    right: -50px;
 }
 
 .wrapper-onboarding {
@@ -977,7 +1215,7 @@ header.rolagem {
 
 .header-onboarding {
     text-align: center;
-    margin-bottom: 50px; 
+    margin-bottom: 50px;
 }
 
 .container-header {
@@ -1000,52 +1238,53 @@ header.rolagem {
 }
 
 .step {
-    width: 28px; height: 28px; 
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    font-size: 0.8rem; 
-    display: flex; 
-    align-items: center; 
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    background: rgba(255,255,255,0.05); 
+    background: rgba(255, 255, 255, 0.05);
     color: #666;
     border: 1px solid transparent;
 }
 
-.step.active { 
-    background: #cdb34d; 
-    color: black; 
-    font-weight: 700; 
-    box-shadow: 0 0 15px rgba(205,179,77,0.3);
+.step.active {
+    background: #cdb34d;
+    color: black;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(205, 179, 77, 0.3);
     border-color: #cdb34d;
 }
 
-.header-texto h1 { 
-    font-size: 2.8rem; 
-    font-weight: 800; 
-    margin: 0; 
+.header-texto h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 0;
     line-height: 1.1;
 }
 
-.header-texto p { 
-    color: #88898b; 
-    font-size: 1.1rem; 
+.header-texto p {
+    color: #88898b;
+    font-size: 1.1rem;
     margin-top: 15px;
 }
 
 .header-onboarding h1 {
     font-size: 2.5rem;
     font-weight: 800;
-    margin: 0; 
+    margin: 0;
 }
 
 .header-onboarding p {
     color: var(--text-dim);
     font-size: 1.1rem;
-    margin-top: 10px; 
+    margin-top: 10px;
 }
 
 .ouro {
-    color: var(--gold); 
+    color: var(--gold);
 }
 
 .glass-form-container {
@@ -1054,7 +1293,7 @@ header.rolagem {
     border: 1px solid var(--border);
     border-radius: 32px;
     padding: 50px;
-    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
     width: 100%;
     box-sizing: border-box;
 }
@@ -1073,23 +1312,27 @@ header.rolagem {
 }
 
 .row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
-    margin-bottom: 25px; 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 25px;
 }
 
 .full {
-    grid-column: 1 / -1; /* Ocupa todas as colunas do grid */
+    grid-column: 1 / -1;
+    /* Ocupa todas as colunas do grid */
 }
 
 .input-box {
-    position: relative; 
+    position: relative;
 }
 
-.input-box input, .input-box select {
+.input-box input,
+.input-box select {
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 1.5px solid rgba(255,255,255,0.1);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
     padding: 12px 0;
     color: white;
     font-size: 1.05rem;
@@ -1098,37 +1341,46 @@ header.rolagem {
 }
 
 .input-box label {
-    position: absolute; left: 0; top: 12px;
+    position: absolute;
+    left: 0;
+    top: 12px;
     color: var(--text-dim);
     transition: 0.3s ease all;
     pointer-events: none;
 }
 
-.input-box input:focus ~ label,
-.input-box input:not(:placeholder-shown) ~ label,
-.input-box select:focus ~ label,
-.input-box select:valid ~ label {
-    top: -18px; font-size: 0.8rem; color: var(--gold);
+.input-box input:focus~label,
+.input-box input:not(:placeholder-shown)~label,
+.input-box select:focus~label,
+.input-box select:valid~label {
+    top: -18px;
+    font-size: 0.8rem;
+    color: var(--gold);
 }
 
 .floating-label {
     top: -18px !important;
     font-size: 0.8rem !important;
-    color: var(--gold) !important; 
+    color: var(--gold) !important;
 }
 
 .focus-line {
-    position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
-    background: var(--gold); transition: 0.4s;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transition: 0.4s;
 }
 
-.input-box input:focus ~ .focus-line {
-     width: 100%; 
+.input-box input:focus~.focus-line {
+    width: 100%;
 }
 
 
 .footer-actions {
-     margin-top: 50px; 
+    margin-top: 50px;
 }
 
 .btn-next {
@@ -1141,7 +1393,10 @@ header.rolagem {
     font-weight: 800;
     font-size: 1rem;
     cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
     transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     margin-top: 50px;
     display: flex;
@@ -1149,6 +1404,7 @@ header.rolagem {
     align-items: center;
     gap: 20px;
 }
+
 .btn-next:hover {
     background: #e5c963;
     transform: translateY(-5px);
@@ -1156,8 +1412,14 @@ header.rolagem {
 }
 
 @media (max-width: 768px) {
-    .row { grid-template-columns: 1fr; gap: 20px; }
-    .glass-form-container { padding: 30px 20px; }
+    .row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .glass-form-container {
+        padding: 30px 20px;
+    }
 }
 
 .etapa-content {
@@ -1167,12 +1429,19 @@ header.rolagem {
 
 .etapa-content.active {
     display: block;
-    
+
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .btn-back {
@@ -1195,7 +1464,8 @@ header.rolagem {
 }
 
 .etapa-content[id="etapa1"] .footer-actions {
-    justify-content: flex-end; /* Na etapa 1, o botão Próximo fica na direita */
+    justify-content: flex-end;
+    /* Na etapa 1, o botão Próximo fica na direita */
 }
 
 .msg-erro {
@@ -1203,7 +1473,8 @@ header.rolagem {
     font-size: 0.7rem;
     position: absolute;
     bottom: -18px;
-    display: none; /* Você pode controlar isso via JS se quiser mostrar o texto */
+    display: none;
+    /* Você pode controlar isso via JS se quiser mostrar o texto */
 }
 
 .instrucao-p {
@@ -1238,10 +1509,10 @@ header.rolagem {
     border-color: #cdb34d;
 }
 
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
-    -webkit-appearance: none; 
-    margin: 0; 
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .mfa-container {
@@ -1259,7 +1530,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .mfa-info {
-    flex: 1; 
+    flex: 1;
 }
 
 .mfa-titulo {
@@ -1285,25 +1556,41 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .switch input {
-     opacity: 0; width: 0; height: 0; 
+    opacity: 0;
+    width: 0;
+    height: 0;
 }
 
 .slider {
-    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-    background-color: #333; transition: .4s; border-radius: 34px;
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
 }
 
 .slider:before {
-    position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
-    background-color: white; transition: .4s; border-radius: 50%;
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
 }
 
-input:checked + .slider { 
-    background-color: var(--gold); 
+input:checked+.slider {
+    background-color: var(--gold);
 }
 
-input:checked + .slider:before { 
-    transform: translateX(22px); 
+input:checked+.slider:before {
+    transform: translateX(22px);
 }
 
 .btn-finalizar {
@@ -1314,7 +1601,9 @@ input:checked + .slider:before {
     border-radius: 18px;
     font-weight: 800;
     cursor: pointer;
-    display: flex; align-items: center; gap: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     transition: 0.4s;
 }
 
@@ -1332,3 +1621,355 @@ input:checked + .slider:before {
     width: 100%;
     margin-top: 40px;
 }
+
+/* =========================================
+   ESTILOS DE RESPONSIVIDADE (MOBILE FIRST)
+   ========================================= */
+
+/* Ajustes para Tablets e Desktops Pequenos */
+@media (max-width: 1024px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .container-hero {
+        gap: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Ajustes para Celulares e Tablets (Abaixo de 768px) */
+@media (max-width: 768px) {
+
+    /* 1. Header e Menu */
+    .menu-principal {
+        display: none;
+        /* Oculta o menu de texto para ganhar espaço */
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .acoes-usuario {
+        gap: 15px;
+    }
+
+    .btn-abrir-conta {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+
+    /* 2. Formulário Onboarding (Sua dúvida principal) */
+    .wrapper-onboarding {
+        padding: 40px 15px;
+    }
+
+    .glass-form-container {
+        padding: 25px 20px;
+        /* Reduz o recuo interno */
+        border-radius: 24px;
+    }
+
+    .header-texto h1 {
+        font-size: 1.8rem;
+        /* Título menor para não quebrar linha estranho */
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        /* Força os campos (nome, email, etc) a ficarem um embaixo do outro */
+        gap: 20px;
+    }
+
+    .footer-actions {
+        flex-direction: column-reverse;
+        /* Coloca o botão "Voltar" embaixo do "Próximo" */
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn-next,
+    .btn-back,
+    .btn-finalizar {
+        width: 100% !important;
+        /* Botões ocupam a largura toda da tela */
+        justify-content: center;
+        padding: 18px;
+    }
+
+    /* 3. Ajuste do 2FA */
+    .mfa-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .switch {
+        align-self: flex-end;
+        /* Botão de ligar fica na direita, mesmo com texto acima */
+    }
+}
+
+/* Ajustes para Telas Muito Pequenas (Abaixo de 480px) */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .progresso-pill {
+        padding: 8px 12px;
+        scale: 0.9;
+        /* Diminui levemente os números das etapas */
+    }
+
+    .group-title {
+        margin: 30px 0 15px;
+        font-size: 0.7rem;
+    }
+}
+
+
+/* Estilo do Botão Mobile */
+#btn-mobile {
+    display: none; /* Só aparece no mobile via media query */
+    background: rgba(255, 255, 255, 0.05); /* Um leve brilho de fundo */
+    border: 1px solid rgba(205, 179, 77, 0.3); /* Borda fina dourada opaca */
+    border-radius: 8px; /* Cantos arredondados suaves */
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 3000;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+#hamburger {
+    border-top: 2px solid;
+    width: 20px;
+    display: block;
+    color: #cdb34d;
+    /* Cor ouro do seu banco */
+    position: relative;
+    transition: 0.3s;
+}
+
+#hamburger::after, #hamburger::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #cdb34d;
+    margin-top: 5px;
+    transition: 0.3s;
+    position: relative;
+    border-radius: 2px; /* Pontas arredondadas nos riscos */
+}
+
+/* Responsividade do Header */
+@media (max-width: 992px) {
+    #btn-mobile {
+        display: flex;
+        /* Aparece no Mobile */
+    }
+
+    .menu-principal {
+        display: flex;
+        /* Mudamos de block para flex para centralizar links */
+        position: fixed;
+        width: 100%;
+        height: 0;
+        top: 0;
+        left: 0;
+        background: #0d0f12;
+        /* Cor sólida para não ter erro */
+        z-index: 2000;
+        /* Abaixo do botão (3000) mas acima do site */
+        visibility: hidden;
+        overflow: hidden;
+        transition: height 0.4s ease, visibility 0.4s;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Quando o menu estiver aberto */
+    .menu-principal.active {
+        height: 100vh;
+        visibility: visible;
+    }
+
+    .menu-principal ul {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        gap: 40px;
+    }
+
+    .menu-principal.active ul {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        opacity: 1;
+    }
+
+    .acoes-usuario .link-login,
+    .acoes-usuario .btn-abrir-conta {
+        display: none;
+    }
+}
+
+.menu-principal a {
+    font-size: 1.5rem;
+    padding: 1rem;
+}
+
+/* Transformação em X do botão */
+.menu-principal.active~.acoes-usuario #hamburger {
+    border-top-color: transparent !important;
+}
+
+.menu-principal.active~.acoes-usuario #hamburger::before {
+    transform: rotate(135deg);
+    background: #cdb34d;
+    /* Cor de destaque no X */
+}
+
+.menu-principal.active~.acoes-usuario #hamburger::after {
+    transform: rotate(-135deg);
+    top: -7px;
+    background: #cdb34d;
+}
+
+/* Esconde links do PC no mobile para não poluir */
+.acoes-usuario .link-login {
+    display: none;
+}
+
+
+/* ============================================================
+   CONFIGURAÇÃO DE TELA CHEIA (DESKTOP) - Acima de 992px
+   ============================================================ */
+@media (min-width: 993px) {
+    /* Garante que o menu de navegação apareça horizontalmente */
+    .menu-principal {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        height: auto !important;
+        background: transparent !important;
+    }
+
+    /* Garante que os botões de login e conta apareçam no topo */
+    .acoes-usuario .link-login, 
+    .acoes-usuario .btn-abrir-conta {
+        display: inline-block !important;
+        visibility: visible !important;
+    }
+
+    /* Esconde o botão de 3 riscos (hambúrguer) no PC */
+    #btn-mobile {
+        display: none !important;
+    }
+}
+
+/* ============================================================
+   CONFIGURAÇÃO DE CELULAR (MOBILE) - Abaixo de 992px
+   ============================================================ */
+@media (max-width: 992px) {
+    /* Aqui o botão de 3 riscos aparece */
+    #btn-mobile {
+        display: flex;
+    }
+
+    /* Aqui os botões do topo somem para não amontoar */
+    .acoes-usuario .link-login, 
+    .acoes-usuario .btn-abrir-conta {
+        display: none; 
+    }
+
+    /* O menu vira aquela tela que cobre tudo */
+    .menu-principal {
+        position: fixed;
+        width: 100%;
+        height: 0;
+        top: 0;
+        left: 0;
+        z-index: 2000;
+        visibility: hidden;
+        overflow: hidden;
+        transition: 0.5s;
+        background: #0d0f12;
+    }
+
+    /* Quando clicamos no botão, o menu cresce */
+    .menu-principal.active {
+        height: 100vh;
+        visibility: visible;
+    }
+}
+
+
+/* No PC, escondemos esses links extras da lista */
+@media (min-width: 993px) {
+    .somente-mobile {
+        display: none !important;
+    }
+}
+
+/* No Celular, estilizamos eles para ficarem destacados */
+@media (max-width: 992px) {
+    .somente-mobile {
+        display: block;
+        width: 80%; /* Para o botão não ficar colado nas bordas */
+        text-align: center;
+    }
+
+    .somente-mobile a {
+        font-size: 1.2rem;
+        padding: 15px;
+        display: block;
+    }
+
+    /* Estilo especial para o botão de abrir conta dentro do menu */
+    .btn-abrir-conta-mobile {
+        background-color: #cdb34d;
+        color: #000 !important;
+        border-radius: 8px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+}
+
+
+/* Estado Inicial: O elemento está "longe", inclinado e desfocado */
+/* Estado Inicial: Oculto e em 3D */
+.reveal-init {
+    opacity: 0 !important;
+    filter: blur(15px);
+    transform: perspective(1200px) rotateX(-20deg) translateY(100px) scale(0.8);
+    transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+    visibility: hidden;
+    will-change: transform, opacity; /* Otimiza a GPU para a animação */
+}
+
+/* Estado Final: Visível e Pousado */
+.reveal-visible {
+    opacity: 1 !important;
+    filter: blur(0);
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+    visibility: visible;
+}
+
+
+.grid-produtos .card-produto:nth-child(1) { transition-delay: 0.1s; }
+.grid-produtos .card-produto:nth-child(2) { transition-delay: 0.2s; }
+.grid-produtos .card-produto:nth-child(3) { transition-delay: 0.3s; }
+.grid-produtos .card-produto:nth-child(4) { transition-delay: 0.4s; }
