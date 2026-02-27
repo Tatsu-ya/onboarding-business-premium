@@ -66,6 +66,31 @@ body {
     text-shadow: 0 0 10px rgba(205, 179, 77, 0.5);
 }
 
+.btn-inicio {
+    color: var(--text-gray); /* Mantém o cinza claro inicial */
+    background: rgba(255, 255, 255, 0.03); /* Fundo branco ultra translúcido (Glassmorphism sutil) */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borda permanente e leve */
+    padding: 10px 24px; /* Adiciona respiro interno para formato de botão */
+    border-radius: 50px; /* Bordas arredondadas (pílula), muito moderno */
+    text-transform: uppercase; /* Letras maiúsculas para autoridade */
+    font-weight: 600; /* Peso de fonte médio-alto */
+    font-size: 0.85rem; /* Fonte ligeiramente menor */
+    letter-spacing: 1.5px; /* Espaçamento entre letras para elegância */
+    transition: all 0.3s ease; /* Transição suave para todos os elementos */
+    cursor: pointer;
+    text-decoration: none; /* Garante que não tenha sublinhado se for link */
+    display: inline-flex; /* Facilita alinhamento se houver ícone */
+    align-items: center;
+}
+
+.btn-inicio:hover {
+    color: var(--primary-gold); /* Texto dourado */
+    background: rgba(205, 179, 77, 0.08); /* Fundo dourado ultra translúcido */
+    border-color: var(--primary-gold); /* Borda dourada */
+    box-shadow: 0 4px 15px rgba(205, 179, 77, 0.2); /* Sombra dourada suave (Glow sutil) */
+    transform: translateY(-2px); /* Pequeno levante ao passar o mouse */
+}
+
 .nav-contato a {
     text-decoration: none;
     margin-left: 20px;
@@ -119,6 +144,13 @@ body {
     margin: 0 auto 40px;
     font-weight: 400;
 }
+
+.cta-hero-produtos {
+    margin-top: 40px;
+}
+
+ 
+
 
 .tags-hero {
     display: flex;
@@ -185,7 +217,7 @@ body {
     flex-direction: column;
     align-items: center;
     text-decoration: none;
-    margin-top: 50px;
+    margin-top: 30px !important;
     transition: 0.3s;
     cursor: pointer;
 }

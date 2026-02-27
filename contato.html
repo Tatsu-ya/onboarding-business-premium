@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falar com Consultor | FLC Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="contato.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body class="body-selecao">
+
+    <div class="mesh-bg">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+    </div>
+
+    <main class="wrapper-onboarding">
+        <div class="topo-contato">
+            <a href="produtos.html" class="btn-voltar-estilizado">
+                <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Voltar aos Produtos
+            </a>
+        </div>
+
+        <div class="container-header">
+            <div class="header-texto">
+                <h1>Preencha para um <span class="ouro">consultor</span> te chamar</h1>
+                <p>Nossa equipe entrará em contato rapidamente com a melhor solução.</p>
+            </div>
+        </div>
+
+        <div class="glass-form-container">
+            <form id="formConsultor">
+
+                <input type="hidden" name="access_key" value="f7d64e6a-295a-4a6d-948e-25b786f1d82f">
+                <input type="hidden" name="subject" value="Nova Consultoria FLC Bank">
+                <input type="hidden" name="from_name" value="FLC Bank Web">
+
+                <div class="row">
+                    <div class="input-box full">
+                        <input type="text" name="Nome Completo" id="nomeCompleto" required placeholder=" ">
+                        <label>Nome Completo</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-box">
+                        <input type="text" name="CPF" id="cpf" required placeholder=" ">
+                        <label>CPF</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="tel" name="WhatsApp" id="telefone" required placeholder=" ">
+                        <label>WhatsApp</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-box full">
+                        <input type="email" name="E-mail" id="email" required placeholder=" ">
+                        <label>E-mail</label>
+                        <div class="focus-line"></div>
+                    </div>
+                </div>
+
+                <div class="group-title">O que você busca?</div>
+
+                <div class="row">
+                    <div class="input-box full">
+                        <select name="Assunto" id="assunto" required>
+                            <option value="" disabled selected hidden></option>
+                            <option value="Negociação de dívida">Negociação de dívida</option>
+                            <option value="Abertura de conta PJ">Abertura de conta PJ</option>
+                            <option value="Crédito para aquisição">Crédito para aquisição</option>
+                            <option value="Crédito com garantia de Imóvel">Crédito com garantia de Imóvel</option>
+                            <option value="Capital de giro">Capital de giro</option>
+                            <option value="Giro com garantia de recebíveis">Giro com garantia de recebíveis</option>
+                            <option value="Antecipação de recebíveis">Antecipação de recebíveis</option>
+                            <option value="Consórcio">Consórcio</option>
+                            <option value="Crédito consignado">Crédito consignado</option>
+                            <option value="Garantia de veículo">Garantia de veículo</option>
+                            <option value="Aquisição de imóvel/veículo">Aquisição de imóvel ou veículo</option>
+                            <option value="Crédito rural">Crédito rural</option>
+                            <option value="Crédito para construção">Crédito para construção</option>
+                            <option value="Maquininha de cartão">Maquininha de cartão</option>
+                            <option value="Limite de cartão como dinheiro">Limite de cartão como dinheiro</option>
+                            <option value="Outro">Outro (Especificar)</option>
+                        </select>
+                        <label>Selecione o Assunto</label>
+                        <div class="focus-line"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-box full">
+                        <textarea id="mensagemDetalhes" name="Mensagem" rows="3" placeholder=" " required></textarea>
+                        <label>Nos conte um pouco mais sobre o que procura...</label>
+                        <div class="focus-line"></div>
+                    </div>
+                </div>
+
+                <div class="footer-actions" style="justify-content: center;">
+                    <button type="submit" class="btn-finalizar" style="width: 100%; justify-content: center;">
+                        <span>SOLICITAR CONTATO</span>
+                        <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <div id="modalSucesso" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h2>Solicitação Enviada!</h2>
+            <p>Tudo certo. Nossa equipe analisará seus dados e um consultor entrará em contato em breve.</p>
+            <button type="button" id="btnFecharModal" class="btn-fechar-modal">
+                <span>ENTENDI</span>
+                <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </button>
+
+        </div>
+    </div>
+    <script src="contato.js"></script>
+</body>
+
+</html>

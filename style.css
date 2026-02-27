@@ -440,7 +440,7 @@ header.rolagem {
 
 .item-carrossel {
     flex: 0 0 33.3333%;
-    padding: 0 10px;
+    padding: 10 20px;
     box-sizing: border-box;
     opacity: 0.4;
     transform: scale(0.85);
@@ -457,9 +457,7 @@ header.rolagem {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(15px);
-    
     padding: 15px 20px; /* Reduzido de 40px 20px para algo mais enxuto */
-    
     border-radius: 20px;
     text-align: center;
     height:auto;
@@ -479,27 +477,39 @@ header.rolagem {
 }
 
 .icone-servico {
-    display: block;
+   
     margin: 0 auto 5px auto; /* Centraliza a imagem no card e mantém a margem inferior */
     
     /* Aqui está o controle de tamanho real da imagem: */
-    width: 30px;  /* Diminua este valor se quiser menor (ex: 60px) */
-    height: 30px; /* Mantenha igual à largura para não achatar */
-    object-fit: contain; /* Garante que a imagem se ajuste perfeitamente dentro desse quadrado */
+    width: 150px;  /* Diminua este valor se quiser menor (ex: 60px) */
+    height: 150px; /* Mantenha igual à largura para não achatar */
+    
+}
+
+.icone_-servico {
+   
+    margin: 0 auto 5px auto; /* Centraliza a imagem no card e mantém a margem inferior */
+    
+    /* Aqui está o controle de tamanho real da imagem: */
+    width: 100px;  /* Diminua este valor se quiser menor (ex: 60px) */
+    height:100px; /* Mantenha igual à largura para não achatar */
+    
 }
 
 .card-servico h3 {
     color: #fff;
-    font-size: 1.2rem; /* Diminuí um pouco a fonte */
-    margin-top: 5px;   /* Reduzi o espaço acima */
-    margin-bottom: 5px; /* Reduzi o espaço abaixo */
+    font-size: 2rem; /* Diminuí um pouco a fonte */
+    margin-top: 10px;   /* Reduzi o espaço acima */
+    margin-bottom: 10px; /* Reduzi o espaço abaixo */
 }
 
 .card-servico p {
     color: #a0a0a0;
-    font-size: 0.85rem; /* Diminuí a fonte do texto para o card encolher */
-    line-height: 1.3;   /* Deixei as linhas mais próximas */
-    margin: 0;
+    font-size: 1.0rem; /* Diminuí a fonte do texto para o card encolher */
+    line-height: 1.0;   /* Deixei as linhas mais próximas */
+    margin: 10;
+    margin-top: 10px;   /* Reduzi o espaço acima */
+    margin-bottom: 20px; /* Reduzi o espaço abaixo */
 }
 
 
@@ -635,7 +645,7 @@ header.rolagem {
     gap: 40px;
     z-index: 200;
     position: relative; /* Mudamos de absolute para relative! */
-    margin-top: 100px; /* Ajuste fino para distanciar dos cards */
+    margin-top: 250px; /* Ajuste fino para distanciar dos cards */
 }
 
 .seta-3d {
