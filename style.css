@@ -7,8 +7,6 @@
     --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
-
-
 * {
     margin: 0;
     padding: 0;
@@ -38,7 +36,6 @@ header {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-
 header.rolagem {
     padding: 15px 8%;
     background-color: rgba(13, 15, 18, 0.95) !important;
@@ -50,7 +47,7 @@ header.rolagem {
     display: inline-block;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
-    overflow: hidden; /* Corta o brilho que sai das bordas */
+    overflow: hidden;
 }
 
 .logo:hover {
@@ -62,7 +59,7 @@ header.rolagem {
     content: "";
     position: absolute;
     top: -50%;
-    left: -150%; /* Começa bem fora da logo */
+    left: -150%;
     width: 50px;
     height: 200%;
     background: linear-gradient(
@@ -131,8 +128,6 @@ header.rolagem {
     color: #cdb34d;
 }
 
-
-
 .btn-abrir-conta {
     background-color: #cdb34d;
     color: #0d0f12;
@@ -147,9 +142,6 @@ header.rolagem {
     background-color: #dfc459;
     transform: translateY(-2px);
 }
-
-
-
 
 .hero {
     height: 100vh;
@@ -171,7 +163,6 @@ header.rolagem {
     width: 100%;
     margin-top: 0;
 }
-
 
 .hero-content {
     flex: 1;
@@ -330,7 +321,7 @@ header.rolagem {
 }
 
 
-/* produtos */
+/* ---------------------------------------------produtos--------------------------------------------- */
 
 
 .secao-carrossel-final {
@@ -389,7 +380,7 @@ header.rolagem {
 .viewport-carrossel {
     position: relative;
     z-index: 2;
-    max-width: 1200px; /* Reduzido de 1200px para 950px */
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -457,7 +448,7 @@ header.rolagem {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(15px);
-    padding: 15px 20px; /* Reduzido de 40px 20px para algo mais enxuto */
+    padding: 15px 20px;
     border-radius: 20px;
     text-align: center;
     height:auto;
@@ -476,40 +467,33 @@ header.rolagem {
     background: rgba(205, 179, 77, 0.05);
 }
 
-.icone-servico {
-   
-    margin: 0 auto 5px auto; /* Centraliza a imagem no card e mantém a margem inferior */
-    
-    /* Aqui está o controle de tamanho real da imagem: */
-    width: 150px;  /* Diminua este valor se quiser menor (ex: 60px) */
-    height: 150px; /* Mantenha igual à largura para não achatar */
-    
+.icone-servico {   
+    margin: 0 auto 5px auto;
+    width: 150px;
+    height: 150px;
 }
 
 .icone_-servico {
    
-    margin: 0 auto 5px auto; /* Centraliza a imagem no card e mantém a margem inferior */
-    
-    /* Aqui está o controle de tamanho real da imagem: */
-    width: 100px;  /* Diminua este valor se quiser menor (ex: 60px) */
-    height:100px; /* Mantenha igual à largura para não achatar */
-    
+    margin: 0 auto 5px auto;
+    width: 100px;
+    height:100px;
 }
 
 .card-servico h3 {
     color: #fff;
-    font-size: 2rem; /* Diminuí um pouco a fonte */
-    margin-top: 10px;   /* Reduzi o espaço acima */
-    margin-bottom: 10px; /* Reduzi o espaço abaixo */
+    font-size: 2rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .card-servico p {
     color: #a0a0a0;
-    font-size: 1.0rem; /* Diminuí a fonte do texto para o card encolher */
-    line-height: 1.0;   /* Deixei as linhas mais próximas */
+    font-size: 1.0rem;
+    line-height: 1.0;
     margin: 10;
-    margin-top: 10px;   /* Reduzi o espaço acima */
-    margin-bottom: 20px; /* Reduzi o espaço abaixo */
+    margin-top: 10px;
+    margin-bottom: 20px;
 }
 
 
@@ -519,7 +503,6 @@ header.rolagem {
         flex: 0 0 100%;
     }
 
-    /* No celular mostra 1 por vez */
     .anterior {
         left: 10px;
     }
@@ -533,18 +516,18 @@ header.rolagem {
     position: relative;
     width: 100%;
     max-width: 1200px;
-    height: 450px; /* Define o espaço vertical que o carrossel ocupa */
+    height: 450px;
     display: flex;
     justify-content: center;
     align-items: center;
-    /* REMOVEMOS o flex-direction column daqui */
 }
+
 .secao-beneficios-3d {
     background-color: var(--bg-dark);
     height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly; /* Distribui Título, Carrossel e Botões com espaço igual entre eles */
+    justify-content: space-evenly;
     align-items: center;
     padding: 40px 0;
     box-sizing: border-box;
@@ -564,9 +547,8 @@ header.rolagem {
     transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     z-index: 1;
-    /* Forçamos o ponto de origem no centro para o translate funcionar */
     left: 50%;
-    margin-left: -160px; /* Metade da largura para centralizar perfeitamente */
+    margin-left: -160px;
 }
 
 .item-3d.foco {
@@ -630,22 +612,19 @@ header.rolagem {
     margin-bottom: 15px;
 }
 
-/* Efeito 3D de Destaque */
 .item-3d.foco .card-beneficio {
     border-color: #cdb34d;
-    transform: translateZ(100px); /* Traz o card para frente */
+    transform: translateZ(100px);
     box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(205, 179, 77, 0.2);
     background: rgba(205, 179, 77, 0.05);
 }
-
-
 
 .controles-3d {
     display: flex;
     gap: 40px;
     z-index: 200;
-    position: relative; /* Mudamos de absolute para relative! */
-    margin-top: 250px; /* Ajuste fino para distanciar dos cards */
+    position: relative;
+    margin-top: 250px;
 }
 
 .seta-3d {
@@ -689,12 +668,10 @@ header.rolagem {
 }
 
 .secao-beneficios-3d {
-    /* Ajuste o valor de 80px para a altura real do seu cabeçalho */
     scroll-margin-top: 80px; 
 }
 
-/* CTA */
-
+/* ---------------------------------------------CTA--------------------------------------------- */
 
 .cta-final {
     height: 100vh;
@@ -814,6 +791,7 @@ header.rolagem {
 .btn-secundario:active {
     transform: translateY(-1px);
 }
+/*---------------------------------------------FOOTER---------------------------------------------*/
 
 .confianca-footer {
     display: flex;
@@ -894,10 +872,6 @@ header.rolagem {
         display: none;
     }
 }
-
-
-/* RODAPÉ */
-
 
 .rodape-completo {
     background-color: #08090b;
@@ -1009,7 +983,7 @@ header.rolagem {
 }
 
 
-/* LOGIN  */
+/* ---------------------------------------------LOGIN---------------------------------------------  */
 
 
 .body-login {
@@ -1162,7 +1136,7 @@ header.rolagem {
 }
 
 
-/* Criação de conta */
+/* ---------------------------------------------Criação de conta--------------------------------------------- */
 :root {
     --gold: #cdb34d;
     --dark: #0a0b0d;
@@ -1330,7 +1304,6 @@ header.rolagem {
 
 .full {
     grid-column: 1 / -1;
-    /* Ocupa todas as colunas do grid */
 }
 
 .input-box {
@@ -1387,7 +1360,6 @@ header.rolagem {
 .input-box input:focus~.focus-line {
     width: 100%;
 }
-
 
 .footer-actions {
     margin-top: 50px;
@@ -1475,7 +1447,6 @@ header.rolagem {
 
 .etapa-content[id="etapa1"] .footer-actions {
     justify-content: flex-end;
-    /* Na etapa 1, o botão Próximo fica na direita */
 }
 
 .msg-erro {
@@ -1484,7 +1455,6 @@ header.rolagem {
     position: absolute;
     bottom: -18px;
     display: none;
-    /* Você pode controlar isso via JS se quiser mostrar o texto */
 }
 
 .instrucao-p {
@@ -1632,11 +1602,6 @@ input:checked+.slider:before {
     margin-top: 40px;
 }
 
-/* =========================================
-   ESTILOS DE RESPONSIVIDADE (MOBILE FIRST)
-   ========================================= */
-
-/* Ajustes para Tablets e Desktops Pequenos */
 @media (max-width: 1024px) {
     header {
         padding: 20px 5%;
@@ -1651,13 +1616,10 @@ input:checked+.slider:before {
     }
 }
 
-/* Ajustes para Celulares e Tablets (Abaixo de 768px) */
 @media (max-width: 768px) {
 
-    /* 1. Header e Menu */
     .menu-principal {
         display: none;
-        /* Oculta o menu de texto para ganhar espaço */
     }
 
     header {
@@ -1673,31 +1635,26 @@ input:checked+.slider:before {
         font-size: 0.85rem;
     }
 
-    /* 2. Formulário Onboarding (Sua dúvida principal) */
     .wrapper-onboarding {
         padding: 40px 15px;
     }
 
     .glass-form-container {
         padding: 25px 20px;
-        /* Reduz o recuo interno */
         border-radius: 24px;
     }
 
     .header-texto h1 {
         font-size: 1.8rem;
-        /* Título menor para não quebrar linha estranho */
     }
 
     .row {
         grid-template-columns: 1fr;
-        /* Força os campos (nome, email, etc) a ficarem um embaixo do outro */
         gap: 20px;
     }
 
     .footer-actions {
         flex-direction: column-reverse;
-        /* Coloca o botão "Voltar" embaixo do "Próximo" */
         gap: 15px;
         margin-top: 30px;
     }
@@ -1706,12 +1663,10 @@ input:checked+.slider:before {
     .btn-back,
     .btn-finalizar {
         width: 100% !important;
-        /* Botões ocupam a largura toda da tela */
         justify-content: center;
         padding: 18px;
     }
 
-    /* 3. Ajuste do 2FA */
     .mfa-container {
         flex-direction: column;
         align-items: flex-start;
@@ -1720,11 +1675,9 @@ input:checked+.slider:before {
 
     .switch {
         align-self: flex-end;
-        /* Botão de ligar fica na direita, mesmo com texto acima */
     }
 }
 
-/* Ajustes para Telas Muito Pequenas (Abaixo de 480px) */
 @media (max-width: 480px) {
     .hero-content h1 {
         font-size: 1.8rem;
@@ -1733,7 +1686,6 @@ input:checked+.slider:before {
     .progresso-pill {
         padding: 8px 12px;
         scale: 0.9;
-        /* Diminui levemente os números das etapas */
     }
 
     .group-title {
@@ -1743,12 +1695,11 @@ input:checked+.slider:before {
 }
 
 
-/* Estilo do Botão Mobile */
 #btn-mobile {
-    display: none; /* Só aparece no mobile via media query */
-    background: rgba(255, 255, 255, 0.05); /* Um leve brilho de fundo */
-    border: 1px solid rgba(205, 179, 77, 0.3); /* Borda fina dourada opaca */
-    border-radius: 8px; /* Cantos arredondados suaves */
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(205, 179, 77, 0.3);
+    border-radius: 8px;
     width: 40px;
     height: 40px;
     cursor: pointer;
@@ -1765,7 +1716,6 @@ input:checked+.slider:before {
     width: 20px;
     display: block;
     color: #cdb34d;
-    /* Cor ouro do seu banco */
     position: relative;
     transition: 0.3s;
 }
@@ -1779,28 +1729,23 @@ input:checked+.slider:before {
     margin-top: 5px;
     transition: 0.3s;
     position: relative;
-    border-radius: 2px; /* Pontas arredondadas nos riscos */
+    border-radius: 2px;
 }
 
-/* Responsividade do Header */
 @media (max-width: 992px) {
     #btn-mobile {
         display: flex;
-        /* Aparece no Mobile */
     }
 
     .menu-principal {
         display: flex;
-        /* Mudamos de block para flex para centralizar links */
         position: fixed;
         width: 100%;
         height: 0;
         top: 0;
         left: 0;
         background: #0d0f12;
-        /* Cor sólida para não ter erro */
         z-index: 2000;
-        /* Abaixo do botão (3000) mas acima do site */
         visibility: hidden;
         overflow: hidden;
         transition: height 0.4s ease, visibility 0.4s;
@@ -1809,7 +1754,6 @@ input:checked+.slider:before {
         align-items: center;
     }
 
-    /* Quando o menu estiver aberto */
     .menu-principal.active {
         height: 100vh;
         visibility: visible;
@@ -1841,7 +1785,6 @@ input:checked+.slider:before {
     padding: 1rem;
 }
 
-/* Transformação em X do botão */
 .menu-principal.active~.acoes-usuario #hamburger {
     border-top-color: transparent !important;
 }
@@ -1849,7 +1792,6 @@ input:checked+.slider:before {
 .menu-principal.active~.acoes-usuario #hamburger::before {
     transform: rotate(135deg);
     background: #cdb34d;
-    /* Cor de destaque no X */
 }
 
 .menu-principal.active~.acoes-usuario #hamburger::after {
@@ -1858,17 +1800,11 @@ input:checked+.slider:before {
     background: #cdb34d;
 }
 
-/* Esconde links do PC no mobile para não poluir */
 .acoes-usuario .link-login {
     display: none;
 }
 
-
-/* ============================================================
-   CONFIGURAÇÃO DE TELA CHEIA (DESKTOP) - Acima de 992px
-   ============================================================ */
 @media (min-width: 993px) {
-    /* Garante que o menu de navegação apareça horizontalmente */
     .menu-principal {
         display: block !important;
         visibility: visible !important;
@@ -1877,35 +1813,27 @@ input:checked+.slider:before {
         background: transparent !important;
     }
 
-    /* Garante que os botões de login e conta apareçam no topo */
     .acoes-usuario .link-login, 
     .acoes-usuario .btn-abrir-conta {
         display: inline-block !important;
         visibility: visible !important;
     }
 
-    /* Esconde o botão de 3 riscos (hambúrguer) no PC */
     #btn-mobile {
         display: none !important;
     }
 }
 
-/* ============================================================
-   CONFIGURAÇÃO DE CELULAR (MOBILE) - Abaixo de 992px
-   ============================================================ */
 @media (max-width: 992px) {
-    /* Aqui o botão de 3 riscos aparece */
     #btn-mobile {
         display: flex;
     }
 
-    /* Aqui os botões do topo somem para não amontoar */
     .acoes-usuario .link-login, 
     .acoes-usuario .btn-abrir-conta {
         display: none; 
     }
 
-    /* O menu vira aquela tela que cobre tudo */
     .menu-principal {
         position: fixed;
         width: 100%;
@@ -1919,26 +1847,22 @@ input:checked+.slider:before {
         background: #0d0f12;
     }
 
-    /* Quando clicamos no botão, o menu cresce */
     .menu-principal.active {
         height: 100vh;
         visibility: visible;
     }
 }
 
-
-/* No PC, escondemos esses links extras da lista */
 @media (min-width: 993px) {
     .somente-mobile {
         display: none !important;
     }
 }
 
-/* No Celular, estilizamos eles para ficarem destacados */
 @media (max-width: 992px) {
     .somente-mobile {
         display: block;
-        width: 80%; /* Para o botão não ficar colado nas bordas */
+        width: 80%;
         text-align: center;
     }
 
@@ -1948,7 +1872,6 @@ input:checked+.slider:before {
         display: block;
     }
 
-    /* Estilo especial para o botão de abrir conta dentro do menu */
     .btn-abrir-conta-mobile {
         background-color: #cdb34d;
         color: #000 !important;
@@ -1958,26 +1881,21 @@ input:checked+.slider:before {
     }
 }
 
-
-/* Estado Inicial: O elemento está "longe", inclinado e desfocado */
-/* Estado Inicial: Oculto e em 3D */
 .reveal-init {
     opacity: 0 !important;
     filter: blur(15px);
     transform: perspective(1200px) rotateX(-20deg) translateY(100px) scale(0.8);
     transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
     visibility: hidden;
-    will-change: transform, opacity; /* Otimiza a GPU para a animação */
+    will-change: transform, opacity;
 }
 
-/* Estado Final: Visível e Pousado */
 .reveal-visible {
     opacity: 1 !important;
     filter: blur(0);
     transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
     visibility: visible;
 }
-
 
 .grid-produtos .card-produto:nth-child(1) { transition-delay: 0.1s; }
 .grid-produtos .card-produto:nth-child(2) { transition-delay: 0.2s; }

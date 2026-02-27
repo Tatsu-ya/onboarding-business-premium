@@ -22,7 +22,7 @@ body, html {
 
 .sobre-container {
     display: flex;
-    height: 100vh; /* Cada seção ocupa exatamente uma tela */
+    height: 100vh;
     width: 100vw;
 }
 
@@ -36,10 +36,9 @@ body, html {
     text-align: left;
 }
 
-/* COLUNA ESQUERDA */
 .coluna-texto {
     flex: 1.2;
-    padding: 30px 8%; /* Reduzi o padding de 60px para 30px */
+    padding: 30px 8%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -61,13 +60,13 @@ body, html {
 }
 
 .conteudo-escrito {
-    max-width: 650px; /* Limita a largura para a leitura não ficar cansativa */
+    max-width: 650px;
 }
 
 .conteudo-escrito-esquerda {
-    text-align: left; /* Garante o alinhamento à esquerda */
+    text-align: left;
     max-width: 600px;
-    margin: 0 auto 0 0; /* Joga o bloco para a esquerda */
+    margin: 0 auto 0 0;
 }
 
 .pre-titulo {
@@ -93,7 +92,6 @@ body, html {
     margin-bottom: 12px;
 }
 
-/* GRID DE EMOTES */
 .grid-emotes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -105,7 +103,7 @@ body, html {
 
 .grid-emotes-central {
     display: flex;
-    justify-content: center; /* Centraliza o grupo de emotes */
+    justify-content: center;
     gap: 30px;
     margin-top: 20px;
     padding-top: 20px;
@@ -114,7 +112,7 @@ body, html {
 }
 
 .emote-item {
-    text-align: center; /* Centraliza o texto individual de cada emote */
+    text-align: center;
 }
 
 .emote-icon {
@@ -133,7 +131,7 @@ body, html {
 .acoes-central {
     display: flex;
     justify-content: center;
-    gap: 20px; /* Espaço entre os botões */
+    gap: 20px;
     margin-top: 30px;
 }
 
@@ -169,29 +167,27 @@ body, html {
     color: var(--ouro);
 }
 
-/* COLUNA DIREITA */
 .coluna-imagem {
     flex: 0.8;
-    background-color: #000; /* Fundo de segurança caso a imagem demore a carregar */
+    background-color: #000;
     position: relative;
     overflow: hidden;
 }
 
 .img-destaque-sobre {
     width: 100%;
-    height: 100vh; /* Faz a imagem ter a altura total da tela */
-    object-fit: cover; /* Corta a imagem sem esticar, mantendo a proporção */
-    object-position: center; /* Mantém o sol/reflexo centralizado */
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
     display: block;
-    filter: brightness(0.8); /* Deixa a imagem um pouco mais escura para não brilhar mais que o logo */
+    filter: brightness(0.8);
     transition: transform 0.5s ease;
 }
 
 .coluna-imagem:hover .img-destaque-sobre {
-    transform: scale(1.05); /* Leve zoom ao interagir */
+    transform: scale(1.05);
 }
 
-/* Quando você tiver a imagem, coloque-a como background-image aqui ou use a tag img */
 .placeholder-imagem {
     width: 100%;
     height: 100%;
@@ -203,7 +199,6 @@ body, html {
     color: #333;
 }
 
-/* Container que trava a tela para não ter scroll de mouse */
 .viewport-sobre {
     position: relative;
     height: 100vh;
@@ -221,13 +216,12 @@ body, html {
     
     opacity: 0;
     visibility: hidden;
-    pointer-events: none; /* Isso impede que uma sessão invisível bloqueie os botões da visível */
+    pointer-events: none;
     
     transform: translateY(30px);
     transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
 }
 
-/* Estado Ativo: Visível e na posição original */
 .sessao-interativa.ativa {
     opacity: 1;
     visibility: visible;
@@ -236,7 +230,6 @@ body, html {
     z-index: 10;
 }
 
-/* Estado Escondido: Invisível e deslocado para baixo */
 .sessao-interativa.escondida {
     opacity: 0;
     transform: translateY(50px);
@@ -244,7 +237,6 @@ body, html {
     z-index: 1;
 }
 
-/* Quando uma sessão sai por cima */
 .sessao-interativa.saindo {
     opacity: 0;
     visibility: hidden;
@@ -252,22 +244,20 @@ body, html {
     pointer-events: none;
 }
 
-/* Estilo do botão que agora é um <button> */
 .btn-proximo, .btn-voltar {
     padding: 12px 25px;
     text-decoration: none;
     font-size: 0.8rem;
-    font-weight: 700; /* Deixando o texto mais forte */
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
     border-radius: 4px;
     transition: all 0.3s ease;
     display: inline-block;
     cursor: pointer;
-    font-family: inherit; /* Garante que use a mesma fonte do site */
-    border: none; /* Remove a borda padrão de botões */
+    font-family: inherit;
+    border: none;
 }
-/* Reutilize os estilos de .btn-proximo e .btn-voltar que já criamos */
 
 .btn-anterior {
     background-color: transparent;
@@ -309,18 +299,15 @@ body, html {
     font-weight: 600;
 }
 
-/* Garante que o título "TORNA ÚNICOS" tenha impacto */
 .titulo-principal .ouro {
-    display: block; /* Faz o "TORNA ÚNICOS" ficar na linha de baixo sozinho */
+    display: block;
 }
 
 .destaque-ouro {
-    color: #CDB34D; /* A cor ouro oficial que estamos usando */
-    font-weight: 600; /* Deixa a palavra um pouco mais grossa para destacar */
+    color: #CDB34D;
+    font-weight: 600;
 }
 
-
-/* Responsividade para Celular */
 
 @media (max-width: 900px) {
     .sobre-container, .sobre-container.invertido {

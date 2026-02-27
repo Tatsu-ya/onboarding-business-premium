@@ -1,10 +1,7 @@
-/* =========================================
-   ESTILOS PARA PÁGINA LEGAL (TERMOS/PRIVACIDADE)
-   ========================================= */
 
 .wrapper-legal {
     width: 100%;
-    max-width: 900px; /* Um pouco mais largo que o form para facilitar leitura */
+    max-width: 900px;
     margin: 0 auto;
     padding: 40px 20px;
     min-height: 100vh;
@@ -26,7 +23,7 @@
 
 .legal-header {
     text-align: center;
-    margin-bottom: 100px; /* Aumentamos para 100px para um distanciamento bem claro */
+    margin-bottom: 100px;
     width: 100%;
     padding-left: 5px;
 }
@@ -46,16 +43,16 @@
     letter-spacing: 2px;
     display: inline-block;
     padding-top: 10px;
-    border-top: 1px solid rgba(205, 179, 77, 0.2); /* Linha fina dourada acima da data */
+    border-top: 1px solid rgba(205, 179, 77, 0.2);
 }
 
 .legal-content {
     display: block;
-    margin-top: 60px; /* Adicionamos mais uma margem extra no topo do conteúdo */
+    margin-top: 60px;
 }
 
 .legal-content section {
-    margin-bottom: 50px; /* Aumentamos o espaço entre os tópicos */
+    margin-bottom: 50px;
 }
 
 .legal-content h2 {
@@ -100,7 +97,6 @@
     color: #aaa;
 }
 
-/* Responsividade */
 @media (max-width: 768px) {
     .glass-legal-container {
         padding: 30px;

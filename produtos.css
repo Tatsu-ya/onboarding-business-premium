@@ -15,7 +15,8 @@ body {
     color: #fff;
 }
 
-/* CABEÇALHO */
+/* ---------------------------------------------CABEÇALHO--------------------------------------------- */
+
 .header-produtos {
     display: flex;
     justify-content: space-between;
@@ -36,8 +37,8 @@ body {
 }
 
 .logo:hover {
-    transform: scale(1.1); /* Aumenta levemente */
-    filter: drop-shadow(0 0 8px rgba(205, 179, 77, 0.5)); /* Brilho dourado ao redor */
+    transform: scale(1.1); 
+    filter: drop-shadow(0 0 8px rgba(205, 179, 77, 0.5)); 
 }
 
 .logo img {
@@ -56,39 +57,40 @@ body {
     transform: rotate(30deg);
     transition: none;
 }
+
 .logo:hover::after {
     left: 140%;
     transition: all 0.6s ease-in-out;
 }
 
 .logo-flc:hover {
-    transform: scale(1.05) rotate(-2deg); /* Animação pedida */
+    transform: scale(1.05) rotate(-2deg); 
     text-shadow: 0 0 10px rgba(205, 179, 77, 0.5);
 }
 
 .btn-inicio {
-    color: var(--text-gray); /* Mantém o cinza claro inicial */
-    background: rgba(255, 255, 255, 0.03); /* Fundo branco ultra translúcido (Glassmorphism sutil) */
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Borda permanente e leve */
-    padding: 10px 24px; /* Adiciona respiro interno para formato de botão */
-    border-radius: 50px; /* Bordas arredondadas (pílula), muito moderno */
-    text-transform: uppercase; /* Letras maiúsculas para autoridade */
-    font-weight: 600; /* Peso de fonte médio-alto */
-    font-size: 0.85rem; /* Fonte ligeiramente menor */
-    letter-spacing: 1.5px; /* Espaçamento entre letras para elegância */
-    transition: all 0.3s ease; /* Transição suave para todos os elementos */
+    color: var(--text-gray); 
+    background: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    padding: 10px 24px; 
+    border-radius: 50px; 
+    text-transform: uppercase; 
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
     cursor: pointer;
-    text-decoration: none; /* Garante que não tenha sublinhado se for link */
-    display: inline-flex; /* Facilita alinhamento se houver ícone */
+    text-decoration: none; 
+    display: inline-flex; 
     align-items: center;
 }
 
 .btn-inicio:hover {
-    color: var(--primary-gold); /* Texto dourado */
-    background: rgba(205, 179, 77, 0.08); /* Fundo dourado ultra translúcido */
-    border-color: var(--primary-gold); /* Borda dourada */
-    box-shadow: 0 4px 15px rgba(205, 179, 77, 0.2); /* Sombra dourada suave (Glow sutil) */
-    transform: translateY(-2px); /* Pequeno levante ao passar o mouse */
+    color: var(--primary-gold); 
+    background: rgba(205, 179, 77, 0.08);
+    border-color: var(--primary-gold);
+    box-shadow: 0 4px 15px rgba(205, 179, 77, 0.2);
+    transform: translateY(-2px);
 }
 
 .nav-contato a {
@@ -103,18 +105,21 @@ body {
 .btn-wpp {
      color: #fff; border: 1px solid #25D366; 
     }
-.btn-wpp:hover {
+
+    .btn-wpp:hover {
      background: #25D366; color: #000;
      }
 
 .btn-consultor {
      background: var(--gold); color: #000; font-weight: bold; 
     }
+
 .btn-consultor:hover {
      background: var(--gold-light); box-shadow: 0 0 15px rgba(205, 179, 77, 0.4); 
     }
 
-/* HERO SECTION */
+/* ---------------------------------------------HERO--------------------------------------------- */
+
 .hero-produtos {
     text-align: center;
     padding: 100px 20px;
@@ -123,22 +128,20 @@ body {
 }
 
 .hero-produtos h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem); /* Tamanho dinâmico: min 2.5rem, ideal 5vw, max 4rem */
-    font-weight: 800; /* Extra bold para autoridade */
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
     line-height: 1.1;
     color: #fff;
     margin-bottom: 25px;
-    letter-spacing: -1px; /* Títulos grandes ficam melhores com letras levemente juntas */
-    
-    /* Degradê sutil para o dourado (opcional, mas fica sênior) */
+    letter-spacing: -1px;
     background: linear-gradient(135deg, #ded08a 50%, var(--gold) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .hero-produtos p {
-    font-size: 1.25rem; /* Aumentado para leitura confortável */
-    line-height: 1.7; /* Mais espaço entre linhas para não cansar o olho */
+    font-size: 1.25rem;
+    line-height: 1.7;
     color: #a0a0a0;
     max-width: 750px;
     margin: 0 auto 40px;
@@ -148,10 +151,7 @@ body {
 .cta-hero-produtos {
     margin-top: 40px;
 }
-
  
-
-
 .tags-hero {
     display: flex;
     justify-content: center;
@@ -168,7 +168,6 @@ body {
     color: var(--gold-light);
 }
 
-/* FILTROS */
 .filtros-container {
     display: flex;
     justify-content: center;
@@ -205,9 +204,9 @@ body {
 .tags-hero span {
     background: rgba(205, 179, 77, 0.1);
     border: 1px solid rgba(205, 179, 77, 0.3);
-    padding: 10px 20px; /* Aumentado o enchimento */
+    padding: 10px 20px;
     border-radius: 50px;
-    font-size: 0.95rem; /* Texto levemente maior */
+    font-size: 0.95rem;
     color: var(--gold);
     font-weight: 600;
 }
@@ -233,27 +232,22 @@ body {
 
 .icone-seta {
     color: var(--gold);
-    animation: pulsarSeta 2s infinite; /* Animação de pulsação */
+    animation: pulsarSeta 2s infinite;
 }
 
 .seta-scroll:hover {
     opacity: 0.7;
 }
 
-/* O segredo para alinhar perfeitamente com os filtros no topo */
 #ancora-produtos {
-    scroll-margin-top: 10px; /* Ajuste esse valor para a altura exata do seu header de duas linhas */
+    scroll-margin-top: 10px;
 }
 
-/* Animação suave de vai e vem */
 @keyframes pulsarSeta {
     0%, 100% { transform: translateY(0); opacity: 0.5; }
     50% { transform: translateY(20px); opacity: 1; }
 }
 
-
-
-/* GRID DE PRODUTOS */
 .grid-produtos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -269,7 +263,7 @@ body {
     border-radius: 20px;
     padding: 40px 30px;
     position: relative;
-    overflow: hidden; /* Importante para o efeito de brilho */
+    overflow: hidden;
     transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
@@ -324,7 +318,7 @@ body {
     font-size: 0.95rem;
     line-height: 1.5;
     margin-bottom: 25px;
-    flex-grow: 1; /* Empurra as tags pro fundo */
+    flex-grow: 1;
 }
 
 .tags-produto {
@@ -332,7 +326,6 @@ body {
     gap: 10px;
     flex-wrap: wrap;
 }
-
 
 .tags-produto span {
     font-size: 0.75rem;
@@ -342,8 +335,6 @@ body {
     color: #ddd;
 }
 
-
-/* Estilo Base para todas as Tags dentro do Card */
 .tags-produto span {
     font-size: 0.7rem;
     padding: 4px 10px;
@@ -351,40 +342,37 @@ body {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border: 1px solid transparent; /* Reserva o espaço da borda */
+    border: 1px solid transparent;
     transition: 0.3s;
 }
 
-/* Tag de WhatsApp: Cor Verde Suave */
 .tags-produto span.tag-wpp {
     background: rgba(37, 211, 102, 0.1);
     color: #25D366;
     border-color: rgba(37, 211, 102, 0.3);
 }
 
-/* Tag de Simulador: Cor Dourada/Ouro */
 .tags-produto span.tag-simulador {
     background: rgba(205, 179, 77, 0.1);
     color: var(--gold);
     border-color: rgba(205, 179, 77, 0.3);
 }
 
-/* Tag de Explicação/Formulário: Cor Neutra */
 .tags-produto span.tag-info {
     background: rgba(255, 255, 255, 0.05);
     color: #ccc;
     border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Efeito de destaque no hover do card */
 .card-produto:hover .tags-produto span.tag-wpp {
     background: rgba(37, 211, 102, 0.2);
     box-shadow: 0 0 8px rgba(37, 211, 102, 0.2);
 }
 
+/* ---------------------------------------------FOOTER--------------------------------------------- */
 
 .footer-premium {
-    background-color: #050608; /* Um tom mais escuro que o bg-dark para dar profundidade */
+    background-color: #050608;
     padding: 80px 0 30px;
     border-top: 1px solid rgba(205, 179, 77, 0.2);
     margin-top: 100px;
@@ -443,7 +431,6 @@ body {
     color: var(--gold);
 }
 
-/* Linha debaixo */
 .footer-bottom {
     max-width: 1200px;
     margin: 50px auto 0;
@@ -463,7 +450,6 @@ body {
     border-radius: 4px;
 }
 
-/* Responsividade */
 @media (max-width: 992px) {
     .footer-container {
         grid-template-columns: 1fr 1fr;

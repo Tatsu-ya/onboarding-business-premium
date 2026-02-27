@@ -20,23 +20,22 @@ if (logoTopo) {
     });
 }
 
-/* --- LÓGICA DO CARROSSEL PREMIUM COM AUTO-PLAY --- */
+/* ---------------------------------------------CARROSSEL--------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
     const track = document.getElementById('track');
     const nextBtn = document.getElementById('nextBtn');
     const prevBtn = document.getElementById('prevBtn');
 
-    // Se os elementos não existirem na página (ex: tela de login), o script para aqui e não dá erro
     if (!track || !nextBtn || !prevBtn) return;
 
     let index = 0;
-    const intervalTime = 4000; // Tempo do Auto-Play (4 segundos)
+    const intervalTime = 4000;
     let autoPlay;
 
     function getItemsVisible() {
-        if (window.innerWidth > 1024) return 3; // Desktop
-        if (window.innerWidth > 768) return 2;  // Tablet
-        return 1;                               // Mobile
+        if (window.innerWidth > 1024) return 3;
+        if (window.innerWidth > 768) return 2;  
+        return 1;                               
     }
 
     function atualizarCarrossel() {
@@ -51,16 +50,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const width = items[0].clientWidth;
         track.style.transform = `translateX(-${index * width}px)`;
 
-        // --- LÓGICA DE DESTAQUE ---
         items.forEach((item, i) => {
             item.classList.remove('item-central');
 
-            // No desktop (3 itens), o central é o index + 1
             let centro;
             if (window.innerWidth > 1024) {
                 centro = index + 1;
             } else {
-                centro = index; // No mobile o próprio item é o centro
+                centro = index;
             }
 
             if (i === centro) {
@@ -77,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (index < maxIndex) {
             index++;
         } else {
-            index = 0; // Volta ao início (Loop Infinito)
+            index = 0;
         }
         atualizarCarrossel();
     };
@@ -90,26 +87,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (index > 0) {
             index--;
         } else {
-            index = maxIndex; // Vai para o fim
+            index = maxIndex;
         }
         atualizarCarrossel();
     };
 
-    // Iniciar Auto-Play
     const startAutoPlay = () => {
         autoPlay = setInterval(moverProximo, intervalTime);
     };
 
-    // Parar Auto-Play (quando o usuário clica ou passa o mouse)
     const stopAutoPlay = () => {
         clearInterval(autoPlay);
     };
 
-    // Eventos de Clique
     nextBtn.addEventListener('click', () => {
         stopAutoPlay();
         moverProximo();
-        startAutoPlay(); // Reinicia o timer após o clique
+        startAutoPlay();
     });
 
     prevBtn.addEventListener('click', () => {
@@ -118,20 +112,16 @@ document.addEventListener('DOMContentLoaded', () => {
         startAutoPlay();
     });
 
-    // Pausar quando o mouse estiver em cima dos cards
     track.addEventListener('mouseenter', stopAutoPlay);
     track.addEventListener('mouseleave', startAutoPlay);
 
-    // Ajustar se a janela mudar de tamanho
     window.addEventListener('resize', atualizarCarrossel);
 
-    // Inicialização
     startAutoPlay();
     atualizarCarrossel();
 });
 
-/* --- LÓGICA DEFINITIVA DO CARROSSEL INFINITO --- */
-/* --- JAVASCRIPT DO CARROSSEL COM BOTÕES E AUTO PLAY --- */
+/* ---------------------------------------------CARROSSEL INFINITO--------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
     const trilha = document.getElementById('trilhaPremium');
     const btnProximo = document.getElementById('btnProximo');
@@ -143,12 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let isAnimating = false;
     let autoPlayTimer;
 
-    // O item do meio será sempre o segundo (índice 1)
     function atualizarDestaque() {
         const itens = trilha.querySelectorAll('.item-carrossel');
         itens.forEach(item => item.classList.remove('foco'));
 
-        // No celular foca no 0, no PC foca no 1 (meio)
         const indiceFoco = window.innerWidth > 900 ? 1 : 0;
         if (itens[indiceFoco]) itens[indiceFoco].classList.add('foco');
     }
@@ -157,7 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isAnimating) return;
         isAnimating = true;
 
-        // Acelerei para 0.3s (300ms)
         trilha.style.transition = 'transform 0.3s ease-in-out';
         trilha.style.transform = window.innerWidth > 900 ? 'translateX(-33.3333%)' : 'translateX(-100%)';
 
@@ -168,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             atualizarDestaque();
             isAnimating = false;
-        }, 300); // Ajustado para 300ms
+        }, 300);
     }
 
     function voltar() {
@@ -187,19 +174,17 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             atualizarDestaque();
             isAnimating = false;
-        }, 300); // Ajustado para 300ms
+        }, 300);
     }
 
-    // Controle do Auto Play
     function iniciarAutoPlay() {
         clearInterval(autoPlayTimer);
-        autoPlayTimer = setInterval(avançar, 2000); // De 3.5s para 2 segundos
+        autoPlayTimer = setInterval(avançar, 2000);
     }
 
-    // Eventos dos Botões
     btnProximo.addEventListener('click', () => {
         avançar();
-        iniciarAutoPlay(); // Reinicia o timer ao clicar
+        iniciarAutoPlay();
     });
 
     btnAnterior.addEventListener('click', () => {
@@ -207,12 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
         iniciarAutoPlay();
     });
 
-    // Pausa se o mouse estiver em cima
     viewport.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
     viewport.addEventListener('mouseleave', iniciarAutoPlay);
     window.addEventListener('resize', atualizarDestaque);
 
-    // Liga tudo
     atualizarDestaque();
     iniciarAutoPlay();
 });
@@ -221,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('formEtapa1');
     const cnpjInput = document.getElementById('cnpj');
 
-    // Máscara CNPJ
     cnpjInput?.addEventListener('input', (e) => {
         let v = e.target.value.replace(/\D/g, '');
         v = v.replace(/^(\d{2})(\d)/, '$1.$2');
@@ -231,14 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
         e.target.value = v.substring(0, 18);
     });
 
-    // Lógica do Botão Próximo
     form?.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        // Aqui guardaremos os dados para usar depois
         console.log("Dados da Etapa 1 salvos.");
 
-        // Por enquanto, apenas um alerta antes de seguirmos para a próxima fase do projeto
         alert("Dados da Empresa validados! Pronto para a Etapa 2?");
     });
 
@@ -258,12 +237,9 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target.value = v.substring(0, 15);
         });
 
-        // Adicione dentro do seu DOMContentLoaded ou onde estão as máscaras:
-
         const cpfRep = document.getElementById('cpfRepresentante');
         const telRep = document.getElementById('telPessoal');
 
-        // Máscara CPF
         cpfRep?.addEventListener('input', (e) => {
             let v = e.target.value.replace(/\D/g, '');
             v = v.replace(/(\d{3})(\d)/, '$1.$2');
@@ -271,7 +247,6 @@ document.addEventListener('DOMContentLoaded', () => {
             v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
             e.target.value = v.substring(0, 14);
 
-            // Pequeno feedback visual de erro
             if (v.length === 14 && !validarCPF(v)) {
                 cpfRep.style.borderBottomColor = "#ff4d4d";
             } else {
@@ -279,10 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Reutilize a função aplicarMascaraTelefone que criamos na etapa anterior
         aplicarMascaraTelefone(telRep);
 
-        // Função de validação de CPF (Algoritmo Oficial)
         function validarCPF(cpf) {
             cpf = cpf.replace(/[^\d]+/g, '');
             if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
@@ -317,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target.value = v.substring(0, 18);
         });
 
-        // Dentro do seu DOMContentLoaded
         const formFinal = document.getElementById('multiStepForm');
 
         formFinal?.addEventListener('submit', (e) => {
@@ -332,7 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Efeito de carregamento no botão
             const btn = document.querySelector('.btn-finalizar');
             btn.innerHTML = "<span>Processando sua conta...</span>";
             btn.style.opacity = "0.7";
@@ -340,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             setTimeout(() => {
                 alert("Parabéns! Sua conta Business foi solicitada com sucesso. Verifique seu e-mail para os próximos passos.");
-                window.location.href = "index.html"; // Volta para a home
+                window.location.href = "index.html";
             }, 2500);
         });
     };
@@ -350,15 +321,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function proximaEtapa(n) {
-    // Esconde todas as partes
     document.querySelectorAll('.etapa-content').forEach(etapa => {
         etapa.classList.remove('active');
     });
 
-    // Mostra a parte que queremos
     document.getElementById('etapa' + n).classList.add('active');
 
-    // Atualiza as bolinhas lá no topo
     const steps = document.querySelectorAll('.step');
     steps.forEach((step, index) => {
         if (index < n - 1) {
@@ -386,11 +354,9 @@ function toggleMenu(event) {
     const nav = document.getElementById('nav-menu');
     nav.classList.toggle('active');
     
-    // Acessibilidade
     const active = nav.classList.contains('active');
     event.currentTarget.setAttribute('aria-expanded', active);
     
-    // Trava o scroll da página ao abrir o menu
     document.body.style.overflow = active ? 'hidden' : 'auto';
 }
 
@@ -404,14 +370,11 @@ function mudarSessao(idProxima) {
     const proximaSessao = document.getElementById(idProxima);
 
     if (sessaoAtual && proximaSessao) {
-        // Sai a atual
         sessaoAtual.classList.remove('ativa');
         sessaoAtual.classList.add('saindo');
 
-        // Entra a próxima
         proximaSessao.classList.add('ativa');
 
-        // Limpa o rastro da antiga após a animação
         setTimeout(() => {
             sessaoAtual.classList.remove('saindo');
         }, 800);
@@ -428,14 +391,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateLayout() {
         itens.forEach((item, index) => {
-            // Remove todas as classes de posicionamento
             item.classList.remove('foco', 'afastado-esq', 'afastado-dir', 'escondido');
             
-            // Lógica Matemática para Carrossel Infinito
-            // Calculamos a distância entre o item e o foco de forma circular
             let diff = index - currentIndex;
 
-            // Ajuste para o comportamento circular (o "pulo" do último pro primeiro)
             if (diff > Math.floor(total / 2)) diff -= total;
             if (diff < -Math.floor(total / 2)) diff += total;
 
@@ -461,7 +420,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateLayout();
     });
 
-    // Clique direto no card lateral
     itens.forEach((item, index) => {
         item.addEventListener('click', () => {
             currentIndex = index;
@@ -476,14 +434,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const animarElementos = () => {
     const observerOptions = {
-        threshold: 0.1, // Dispara quando 10% aparece
+        threshold: 0.1,
         rootMargin: "0px 0px -50px 0px"
     };
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                // Se for um container de cards, anima em cascata
                 if (entry.target.classList.contains('grid-produtos')) {
                     const cards = entry.target.querySelectorAll('.card-produto');
                     cards.forEach((card, index) => {
@@ -499,16 +456,14 @@ const animarElementos = () => {
         });
     }, observerOptions);
 
-    // Seleciona os alvos
     const targets = document.querySelectorAll('.hero-produtos, .card-produto, .col-footer, .rodape-completo');
     
     targets.forEach(target => {
-        target.classList.add('reveal-init'); // Aplica o estado inicial via JS
+        target.classList.add('reveal-init');
         observer.observe(target);
     });
 };
 
-// Executa apenas quando o DOM estiver totalmente pronto
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', animarElementos);
 } else {

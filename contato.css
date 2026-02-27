@@ -1,8 +1,4 @@
-/* =========================================
-   ESTILOS EXCLUSIVOS - PÁGINA DE CONTATO
-   ========================================= */
 
-/* Layout do topo para o botão voltar */
 .topo-contato {
     width: 100%;
     display: flex;
@@ -10,7 +6,6 @@
     margin-bottom: 30px;
 }
 
-/* Botão de voltar aprimorado (Glassmorphism + Ouro) */
 .btn-voltar-estilizado {
     display: inline-flex;
     align-items: center;
@@ -27,17 +22,9 @@
     backdrop-filter: blur(10px);
 }
 
-/* Efeito ao passar o mouse: Fica dourado e "puxa" levemente para a esquerda */
-
-
 .btn-voltar-estilizado:active {
     transform: translateX(-2px);
 }
-
-
-/* =========================================
-   ESTILOS DO CAMPO DE TEXTO (TEXTAREA)
-   ========================================= */
 
 .input-box textarea {
     width: 100%;
@@ -49,7 +36,7 @@
     font-size: 1.05rem;
     outline: none;
     transition: 0.3s;
-    resize: vertical; /* Permite ao usuário aumentar a caixa só para baixo */
+    resize: vertical;
     min-height: 40px;
 }
 
@@ -69,9 +56,6 @@
     color: #ffffff; 
 }
 
-/* =========================================
-   MODAL DE SUCESSO CUSTOMIZADO
-   ========================================= */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -141,13 +125,10 @@
     margin-bottom: 30px;
 }
 
-/* =========================================
-   Botão de Fechar o Modal (Premium Outline)
-   ========================================= */
 .btn-fechar-modal {
-    background: rgba(205, 179, 77, 0.05); /* Fundo quase transparente */
-    color: var(--gold); /* Texto dourado */
-    border: 1px solid rgba(205, 179, 77, 0.4); /* Borda dourada suave */
+    background: rgba(205, 179, 77, 0.05); 
+    color: var(--gold);
+    border: 1px solid rgba(205, 179, 77, 0.4);
     padding: 16px 30px;
     border-radius: 12px;
     font-weight: 700;
@@ -163,25 +144,21 @@
     gap: 10px;
 }
 
-/* Quando passa o mouse: preenche de dourado e texto fica preto */
 .btn-fechar-modal:hover {
     background: var(--gold);
     color: #000;
     border-color: var(--gold);
-    transform: translateY(-4px); /* Pula um pouquinho pra cima */
-    box-shadow: 0 10px 25px rgba(205, 179, 77, 0.3); /* Brilho dourado */
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(205, 179, 77, 0.3);
 }
 
-/* Quando clica: abaixa suavemente */
 .btn-fechar-modal:active {
     transform: translateY(0);
 }
-
-
 
 .progress-fill {
     height: 100%;
     background: var(--gold);
     width: 0%;
-    transition: width 3s linear; /* Tempo exato do redirecionamento */
+    transition: width 3s linear;
 }

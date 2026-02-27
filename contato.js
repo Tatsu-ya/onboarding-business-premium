@@ -1,10 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- MÁSCARAS DE INPUT ---
     const cpfInput = document.getElementById('cpf');
     const telefoneInput = document.getElementById('telefone');
 
-    // Máscara de CPF
     if (cpfInput) {
         cpfInput.addEventListener('input', (e) => {
             let v = e.target.value.replace(/\D/g, '');
@@ -15,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Máscara de Telefone (Fixo ou Celular)
     if (telefoneInput) {
         telefoneInput.addEventListener('input', (e) => {
             let v = e.target.value.replace(/\D/g, '');
@@ -30,14 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- LÓGICA DE ENVIO DO FORMULÁRIO E MODAL ---
     const formConsultor = document.getElementById('formConsultor');
     const modalSucesso = document.getElementById('modalSucesso');
     const btnFecharModal = document.getElementById('btnFecharModal');
 
     if (formConsultor) {
         formConsultor.addEventListener('submit', function(e) {
-    e.preventDefault(); // Impede o "refresh" da página
+    e.preventDefault();
 
     const btnSubmit = formConsultor.querySelector('.btn-finalizar');
     const formData = new FormData(formConsultor);
@@ -57,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .then(async (response) => {
             if (response.status == 200) {
-                // SUCESSO: Ativa o seu modal premium
                 modalSucesso.classList.add('ativo');
             } else {
                 alert("Erro no envio. Verifique a chave ou tente o WhatsApp.");
@@ -72,15 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 });
     }
-
-    // Fecha o modal e limpa o formulário
-    // Fecha o modal e redireciona para a página de produtos
+    
     if (btnFecharModal) {
         btnFecharModal.addEventListener('click', () => {
-            // Remove a classe para animação de saída (opcional, já que vai mudar de página)
             modalSucesso.classList.remove('ativo');
-
-            // Redireciona o usuário
             window.location.href = "produtos.html";
         });
     }
